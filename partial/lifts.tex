@@ -1,0 +1,197 @@
+% Copyright (c) 2026 Jianuo Xu. CC BY 4.0.
+\section{The real-space theorem and its formal proof}\label{sec:lifts}
+
+A version of the dimension theorem uses only one entropy power
+and allows infinite total energy. We give its precise hypotheses,
+explain the relation with \eqref{eq:sqg}, and describe the
+independent proof in Lean~4.
+
+\subsection{A formulation with one translated entropy}
+Put $q=4/(2-\beta)$ and let $I$ be an open interval. All spatial
+variables in this section range over the plane. Let $\theta,u$ be
+jointly measurable, and $b(t)$ a measurable vector. On each compact
+subinterval suppose that $\theta$ and $b$ are essentially bounded
+and that $\D_\infty$ from \eqref{eq:density} is integrable on the
+product of that subinterval with each bounded spatial ball.
+Define
+\[
+ K(h)=\frac{(h_2,-h_1)}{2\pi |h|^3},\qquad
+ K_0=K\mathbf1_{\{|h|<1\}},\qquad K_1=K-K_0 .
+\]
+Require the following representation almost everywhere, with
+absolutely convergent integrals,
+\begin{align}
+ u(t,x)&=b(t)+N(t,x)+F(t,x), \label{eq:graph}\\
+ N(t,x)&=\int_{\R^2} K_0(x-y)(\theta(t,y)-\theta(t,x))\dd y,\nonumber\\
+ F(t,x)&=\int_{\R^2}(K_1(x-y)-K_1(-y))\theta(t,y)\dd y .\nonumber
+\end{align}
+The vector $b$ fixes the spatial constant in the velocity.
+The divergence of $u$ vanishes in distributions. For
+$\psi\in C_c^\infty(I\times\R^2)$ write
+\begin{align*}
+ \mathcal L(G,\psi)&=\iint G(\theta)
+               (\partial_t\psi+u\cdot\nabla\psi)\dd x\dd t,\\
+ \mathcal E(H,\psi)&=
+ \iiint\frac{\delta_h\theta\,\delta_h(\psi H(\theta))}
+                  {|h|^{2+\beta}}\dd h\dd x\dd t ,
+\end{align*}
+where $\delta_h f(x)=f(x+h)-f(x)$.
+With $\alpha>0$ require
+\begin{align*}
+ \mathcal L(\mathrm{id},\psi)&=(\alpha/2)\mathcal E(1,\psi),\\
+ \mathcal L(G_m,\psi)&\ge(\alpha/2)\mathcal E(G_m',\psi)
+           \quad(m\in\R,\ \psi\ge0),\qquad G_m(v)=|v-m|^q .
+\end{align*}
+All test integrals, including those for the divergence, must
+converge absolutely. We call $(\theta,u)$ a suitable lift if these
+requirements hold for some $b$. The normalization for \eqref{eq:sqg}
+is $\alpha=\nu c_\beta$.
+
+Let $S$ consist of points of $I\times\R^2$ which have no cylindrical
+neighborhood with a measurable representative of $\theta$ uniformly
+$C^\gamma$ in space for some $1-\beta<\gamma<1$. Equality of the
+representative with $\theta$ is required almost everywhere on that
+neighborhood. Its spatial seminorm bound holds at every time there.
+
+\begin{thm}\label{thm:lift}
+For every suitable lift with $2/3\le\beta<1$ and $\alpha>0$ all
+three assertions of Theorem~\ref{thm:main} hold with $\Sigma=S$.
+More precisely, for every compact $E\subset I\times\R^2$,
+\[
+ N_r(S\cap E)\,r^{5-3\beta}=o\bigl(\log(e/r)^{3\beta-2}\bigr).
+\]
+For each $4-3\beta<s\le2$, the times when $S_t$ fails to have
+locally zero upper $s$-dimensional Minkowski content form a set
+of zero $\HH^{(4-2\beta-s)/\beta}$ measure.
+\end{thm}
+
+\subsection{Identification of the velocity}
+Every solution of Definition~\ref{def:suitable}, lifted periodically
+when necessary, meets these hypotheses. To check the singular
+integral, use $K=J\nabla(1/(2\pi |h|))$. The heat kernel formula
+\[
+ \frac1{2\pi |h|}=\int_0^\infty
+            \frac{e^{-|h|^2/(4s)}}{4\pi s}\,\frac{\dd s}{\sqrt{\pi s}}
+\]
+gives the angular frequency multiplier $iJ\xi/|\xi|$ after
+differentiation. The distributional derivative here is the
+principal value, since the constant part of the boundary test
+integrates to zero on each small circle.
+By Cauchy--Schwarz the absolute near integral is bounded by
+\[
+ C\D_\infty(t,x)^{1/2}
+         \left(\int_{|h|<1}|h|^{-2+\beta}\dd h\right)^{1/2}.
+\]
+The far difference is integrable against bounded data since for
+$|y|>2(1+|x|)$ it is $O(|x||y|^{-3})$. On the plane put
+$b(t)=\int K_1(-y)\theta(t,y)\dd y$. This is bounded on each
+slab since $K_1\in L^2$. The near estimate and the $L^2$ tail
+bound give \eqref{eq:graph} by approximation in $H^{\beta/2}$.
+
+On the periodic lift let $Q$ be a period cell and take
+$b(t)=-\fint_Q F(t,x)\dd x$. This is measurable and bounded on
+the slab. The near term has zero cell average by translation.
+For a mode $e^{ik\cdot x}$, truncate the two far terms at
+$|x-y|<A$ and $|y|<A$, respectively. The error relative to a
+common truncation is $O(|x|/A)$ for bounded $x$. For $k\ne0$,
+integration by parts in the direction $k/|k|$ bounds the
+oscillatory tail by $C/(A|k|)$. Thus the nonconstant part has
+multiplier $iJk/|k|$. The remaining constant cancels on subtracting
+the cell average, and the constant mode contributes zero by oddness.
+Approximation by Fourier polynomials in $H^{\beta/2}(Q)$ gives
+\eqref{eq:graph}. The near integrals converge locally in $L^2$.
+For the far difference, sum the tail bound over translated cells
+and use the cell $L^1$ norm of the error. This gives locally uniform
+convergence without integrating either far kernel separately at
+infinity.
+
+For the weak and entropy pairings, the near part is absolutely
+integrable by Cauchy--Schwarz, using the local energy and the
+Lipschitz bound for $G'_m$ on the scalar range. The far part uses
+the compact support of at least one test factor and integrability
+of $|h|^{-2-\beta}$ at infinity. Local $L^2$ of $u$ suffices for
+the fluxes. On a periodic lift one can therefore periodize the
+test and unfold each integral.
+
+The identified representative gives the same failure set. Indeed,
+on a smaller spatial ball the common H\"older bound and the scalar
+bound yield compactness in the uniform norm along good times
+approaching any exceptional time. Weak $L^2$ continuity identifies
+every limit, giving the same estimate at all times for the
+representative of Definition~\ref{def:suitable}. Conversely that
+representative on a smaller cylinder supplies the local witness.
+The product maximum metric used for the covers in Lean and the
+Euclidean metric give equivalent estimates by comparison of balls.
+For the torus, cover the preimage over a closed period square and
+project. The projection is Lipschitz, and the projection of the
+spatial neighborhood of the lifted section in that square covers
+the corresponding neighborhood downstairs. Splitting into cells
+shows that projection cannot increase area.
+
+\subsection{Proof of Theorem~\ref{thm:lift}}
+The accompanying Lean~4 proof establishes the theorem directly
+for the laws above. Here is the argument and a guide to its
+main steps. The formalization uses a smooth radial truncation
+$K_r$ of the far part of the kernel. Its coarse velocity is
+\[
+ B_r(t,x)=b(t)+\int (K_r(x-y)-K_1(-y))\theta(t,y)\dd y .
+\]
+The omitted near kernel is odd. The field $B_r$ has zero
+divergence and bounded spatial derivatives on the compact regions
+in use. To obtain area control at a single earlier time one
+approximates trajectories by compositions of Euler steps with
+time-integrated velocity. On a time step of length $h$ the
+linear contribution to the Jacobian determinant vanishes by
+incompressibility. The error is $O_r(h^2)$, so the loss of
+area tends to zero. The endpoint estimate passes to the exact
+paths by outer regularity. This proof needs no jointly measurable
+selection of paths on the set of bad anchors.
+
+For a normalized field $f$ and a spatial cutoff $\chi_L$, use the
+minimum of $\int\chi_L|f-m|^q$ over constants $m$. Its minimizer
+annihilates the integral of the first derivative with respect to
+$m$. Translated entropy inequalities at fixed levels give the
+increment estimate for the minimum, using time partitions and
+a common set of Lebesgue times in local $L^1$. This avoids taking
+a time derivative of the minimizing constant. The inequalities
+of Section~\ref{sec:slice} have counterparts coupling each
+localized dissipation to that at four times the radius. The
+latter coefficient can be absorbed uniformly. At the largest
+two radii one uses the integrated square-increment density on a
+fixed enlargement of the slab. The inequalities $q\ge3$ and
+$2/q\le\beta$ allow this step at $\beta=2/3$.
+
+In the improvement step the formal proof uses an interior bound
+for spatial differences of the mollified field. The weak equation
+supplies continuous time representatives for these differences.
+A localized maximum argument uses the sign of the near diffusion
+and the decay of the difference of two far kernels. This yields
+the estimate on the regular part needed in the entropy improvement,
+with constants independent of the particular field. Iteration
+with $\gamma=1/2$ and $\sigma=3/4$ gives Campanato bounds.
+A countable family of balls gives a common full set of times
+before the H\"older representative is reconstructed.
+These estimates replace the compactness argument of
+Section~\ref{sec:chart} in the formal proof.
+
+The resulting earlier-time criterion is applied with
+$\xi=\beta/2$ and $b_1=1/(2q)$. As in Section~\ref{sec:dimension},
+failed tests are charged to the truncated dissipation. For local
+speed control one can use $\D_\infty$ of the scalar itself,
+since $B_r-B_{2r}$ has a smooth annular kernel of mean zero.
+Its time oscillation follows by testing the weak equation with
+this kernel. The covering argument then gives the desired bounds.
+For example, to see the precise logarithmic power, use
+\eqref{eq:volume} with radius $\rho=c r/\log(e/r)$.
+A disjoint packing gives $N_{2\rho}\rho^3=o(r^{3\beta-2})$.
+Since $\log(e/\rho)\sim\log(e/r)$ and $r\mapsto\rho$ covers an
+interval at zero, this is the stated limit through all radii.
+
+The proof terms in the namespace \code{PartialSQG} are
+\code{moving\_cylinders}, \code{dissipative\_sqg},
+\code{covering\_count} and \code{exceptional\_times}. They use
+the same real-space definitions as the independent comparison
+statements. The first allows arbitrary $\alpha>0$ and the second
+inserts the integral defining $c_\beta$, including its positivity.
+The last two give the quantitative refinements.
+\hfill$\square$

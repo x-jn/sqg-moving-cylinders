@@ -1,0 +1,190 @@
+% Copyright (c) 2026 Jianuo Xu. CC BY 4.0.
+\section{A localized constraint at a first singularity}\label{sec:first}
+
+We now assume a smooth unforced evolution on the left of $T$
+with bounded scalar and $L^2$ norm there. A left singular point
+is a point $x_*$ at which no spatial neighborhood has a uniform
+$C^\gamma$ bound on a final time interval for any $\gamma>a$,
+$\gamma<1$. We continue to take $\nu=1$.
+Let $\tau=T-t$, $r=(2\tau/3)^{1/\beta}$, and anchor $X_r$
+at $(T,x_*)$. In the variables of \eqref{eq:chartenergy}
+let $f=F$ and $v$ be the analogous relative velocity, for
+$-3/2\le s<0$. In particular the initial time in this interval
+corresponds to $t$. Define
+\begin{equation}\label{eq:pointnorm}
+ b_j=2^{-j}\sup_{B_{2^j}}|f(-3/2,\cdot)|,\qquad
+ \mathcal A=\sum_{j\ge0}b_j+\sup_{j\ge0}(1+j)b_j .
+\end{equation}
+
+\begin{thm}\label{thm:first}
+At each left singular point $\mathcal A\ge c_\beta>0$ for every
+sufficiently late $t$. In particular, with constants depending
+on $\beta$ and the slab bounds,
+\begin{equation}\label{eq:gradient}
+ \|\nabla\theta(t)\|_{L^\infty(B_{C\tau\log(e/\tau)}(x_*))}
+                         \ge\frac{c}{\tau\log(e/\tau)} .
+\end{equation}
+Thus even the integral in time of this shrinking-ball supremum
+diverges. The constants in \eqref{eq:gradient} may depend also
+on $\nu$ for the original equation.
+\end{thm}
+
+For comparison, the global gradient integral occurs in the
+inviscid continuation criterion of Constantin, Majda and Tabak
+\cite[Theorem 2.1]{CMT}. The frequency tests of Akridge and Bradshaw~\cite{AB}
+address regularity in terms of relative scale sizes. The feature
+of \eqref{eq:gradient} is its localization at a fixed point
+at every sufficiently late time.
+
+\subsection{A summable spatial tail}
+In Proposition~\ref{prop:chart} one may replace $\mathcal X$
+throughout the scalar test by
+\[
+  \mathcal Y(h)=\sum_{k\ge0}2^{-k}
+                  \left(\fint_{B_{2^k}}|h|^q\right)^{1/q}.
+\]
+Here are the changes to its proof. For each fixed ball the local
+$L^q$ bound on the relative velocity still follows by splitting
+the Riesz transform. The exterior estimate is exactly a tail of
+$\mathcal Y$. Only local velocity bounds are needed.
+For the normalized scalars,
+$(\fint_{B_R}|f|^q)^{1/q}\le CR$ for $R\ge1$ now suffices in
+\eqref{eq:truncated} and for all zero-integral tests, with a
+tail $O(R^{-\beta})$ in passing to \eqref{eq:limit}.
+The limit has $\mathcal Y(f_\infty)\le1$ almost everywhere
+by lower semicontinuity of every finite partial sum on time
+intervals.
+
+At frequencies $2^{-j}$, $j\ge0$, the bound for the differentiated
+heat block on any fixed ball is at most
+\[
+ C_N 2^{-j}\sum_{i\ge0} 2^{-i(N-2)}
+    \left(\fint_{B_{2^{i+j}}}|f_\infty(s_0)|^q\right)^{1/q}
+\]
+with a fixed enlargement of the radii if necessary. It is summable
+in $j$ by $\mathcal Y$ for $N>3$. The low frequency remainder at
+the current time tends to zero by the same series estimate.
+Thus \eqref{eq:heatgradient} and \eqref{eq:upgraded} are unchanged.
+For the test at $\mu$, take $\mu$ dyadic. The radii between $\mu$
+and one cost $C\mu(1+|\log\mu|)+o(1)$ by the interior gradient
+bound, with the error tending to zero for fixed $\mu$.
+The larger radii cost $C\mu+o(1)$ by enlarging each shifted ball
+one dyadic step and estimating the new mean locally.
+Since $\gamma<1$, this still proves \eqref{eq:excess}.
+Enlargement by a fixed factor also suffices for tests at nearby
+endpoints. The argument of Corollary~\ref{cor:oscchart} consequently
+gives a left chart if
+\begin{equation}\label{eq:sumchart}
+ \sup_{-1<s<0}\sum_{j\ge0}2^{-j}\sup_{B_{2^j}}|f(s)|\le c_0
+\end{equation}
+for small enough $c_0>0$. Indeed this bound makes the local
+suprema and all exterior differences used in the pair energy
+estimate small.
+
+\subsection{Propagation of a radial majorant}
+We prove Theorem~\ref{thm:first}. Fix $0<\rho<\beta$ and put
+\[
+       h_j=\sum_{i\ge0}2^{-\rho|i-j|}b_i .
+\]
+Then $h_{j+1}/h_j$ lies between $2^{-\rho}$ and $2^\rho$ when
+$\mathcal A>0$, and
+\begin{equation}\label{eq:smoothsequence}
+   \sum h_j+\sup_j(1+j)h_j\le C_\rho\mathcal A .
+\end{equation}
+If all $b_j=0$ the scalar at the initial time is constant and
+the assertion follows by uniqueness. Write $P(y)=\sqrt{1+|y|^2}$.
+There is a smooth positive function $H$ with
+\[
+ H(y)>|f(-3/2,y)|,\quad H(y)\asymp 2^j h_j
+    \quad(2^j\le P(y)<2^{j+1}),\qquad
+ |\nabla H(y)|\le C H(y)/P(y).
+\]
+Indeed, interpolate the sequence $2^j h_j$ by a smooth partition
+of unity in $\log_2 P$ with supports of length at most four and
+multiply by a sufficiently large fixed constant. Adjacent ratios
+are controlled and $b_{j+1}\le 2^\rho h_j$.
+This construction gives $H(y)\to\infty$ at infinity and
+\[
+ H(z)\le C H(y)\max\{1,(P(z)/P(y))^{1+\rho}\}.
+\]
+
+Let $Q(s,y)=e^{A(s+3/2)}H(y)$ with $A>0$ fixed below.
+Assume $e^{3A/2}\mathcal A\le\epsilon$ for a small constant
+$\epsilon$. At a first contact of $|f|$ with $Q$ before zero,
+write $g=f$ or $g=-f$ so that $g(y)=Q(s,y)=Q$, and put
+$P=P(y)$. Contact occurs at a finite point since $f$ is bounded
+at the fixed scale. We have $\nabla g(y)=\nabla Q(s,y)$.
+For $|z|\le1$,
+$g(y+z)-g(y)\le C Q|z|/P$. With
+\[
+       D=\int_{|z|\le1}|g(y+z)-g(y)|\,|z|^{-2-\beta}\dd z ,
+\]
+we obtain
+\begin{equation}\label{eq:touchdiff}
+      \Lambda^\beta g(y)-\int\phi\Lambda^\beta g\ge cD-CQ .
+\end{equation}
+Indeed the negative part of the signed local difference costs
+$C Q/P$ since $\beta<1$. For the input in $B_{4P}$ outside the
+unit ball about $y$ use $|g|\le C Q$ and integrability of the
+kernel there. Its averaged contribution costs at most $C Q$
+by $\Lambda^\beta\phi\in L^1$. For the remaining input the
+difference of kernels costs $C P|z|^{-3-\beta}$, integrable
+against $C Q(|z|/P)^{1+\rho}$ with total at most $C Q P^{-\beta}$
+because $\rho<\beta$.
+
+For the velocity one has
+\begin{equation}\label{eq:touchv}
+ |v(y)|\le CD+C\epsilon P,\qquad \|v\|_{L^2(B_1)}\le C\epsilon .
+\end{equation}
+In the unit ball at $y$ subtract $f(y)$ against the odd kernel
+and use $D$. The rest of the input in $B_{4P}$ costs at most
+$C Q(1+\log P)$, including its averaged transform since
+$|\RR^*\phi(z)|\le C(1+|z|)^{-2}$ componentwise. This is
+$O(\epsilon P)$ by the supremum in \eqref{eq:smoothsequence}.
+The exterior difference costs
+$C P\sum_i e^{3A/2}h_i\le C\epsilon P$. The $L^2$ assertion follows
+by splitting at radius four and applying the local Riesz bound.
+When the sign is reversed, $v$ remains the drift of $f$.
+
+The normalized equation for $g$ reads
+\[
+ g_s+v\cdot\nabla g+\Lambda^\beta g
+                 =\int\phi(v\cdot\nabla g+\Lambda^\beta g).
+\]
+The mean transport costs $C\epsilon Q$ by integration by parts
+and \eqref{eq:touchv}. Since $Q/P\le C\epsilon$,
+\eqref{eq:touchdiff}--\eqref{eq:touchv} imply at contact
+\[
+       g_s\le -(c-C\epsilon)D+C(1+\epsilon)Q .
+\]
+Choose $\epsilon$ sufficiently small, then $A$ larger than the
+coefficient of $Q$. This contradicts $g_s\ge A Q$. Reducing
+$\epsilon$ if necessary, the resulting majorant gives
+\eqref{eq:sumchart} by \eqref{eq:smoothsequence}. Thus
+$\mathcal A$ has the required lower bound at any left singular
+point.
+
+\subsection{The physical ball}
+Set $N=\log(e/r)$. Take $J$ the least integer with
+$2^J\ge K r^{-a}N$, with $K$ a sufficiently large fixed constant.
+Since $|f|\le2M r^{-a}$, the terms $j>J$ in both parts of
+\eqref{eq:pointnorm} contribute at most $C_\beta M/K$ for all
+sufficiently small $r$ at fixed $K$. For $j\le J$, comparison with
+the smooth mean gives
+\[
+ b_j\le C r^\beta
+       \|\nabla\theta(t)\|_{L^\infty(B_{2^Jr}(X_r(t)))} .
+\]
+There are at most $C_\beta N$ such terms, and $2^Jr\le2Kr^\beta N$.
+Finally \eqref{eq:velmean} gives $|X_r(t)-x_*|\le C_M\tau N$.
+This proves \eqref{eq:gradient} for viscosity one. Apply the
+time and amplitude rescaling at the beginning of
+Section~\ref{sec:chart} for general $\nu$.
+
+If a smooth periodic trajectory has a positive finite maximal
+smooth lifetime, at least one left singular point must exist.
+Otherwise a finite cover and Proposition~\ref{prop:classical}
+give uniform bounds at every spatial order near the final time.
+The equation then gives a smooth limiting datum and local smooth
+existence extends the trajectory. This argument does not select
+a singular point or establish that such a trajectory exists.

@@ -1,0 +1,95 @@
+% Copyright (c) 2026 Jianuo Xu. Licensed under CC BY 4.0.
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,graphicx}
+\usepackage[letterpaper,margin=1.15in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{microtype,booktabs}
+\usepackage[svgnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=DarkSlateGray,urlcolor=MidnightBlue,
+  pdfauthor={Jianuo Xu},pdftitle={Moving cylinders and partial regularity for supercritical dissipative SQG}]{hyperref}
+\usepackage{bookmark}
+\numberwithin{equation}{section}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wh}{\widehat}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\shear}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Lo}{\mathcal L}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Oh}{\mathcal O}
+\newcommand{\Lie}{\mathcal R}
+\newcommand{\half}{\tfrac12}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Lip}{Lip}
+\renewcommand{\arraystretch}{1.12}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\fint}{\mathchoice%
+{\mkern2mu\rlap{\scalebox{1.05}{$-$}}\!\int}%
+{\mkern2mu\rlap{\scalebox{.97}{$-$}}\!\int}%
+{\rlap{\scriptsize$-$}\int}{\rlap{\tiny$-$}\int}}
+\newcommand{\xx}{\mathbb X}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\title[Moving cylinders for supercritical SQG]{Moving cylinders and partial regularity\\ for supercritical dissipative SQG}
+\author{Jianuo Xu}
+\date{26 December 2026}
+\subjclass[2020]{35Q35, 35B65, 35R11, 76D03}
+\keywords{Surface quasi-geostrophic equation, partial regularity, nonlocal dissipation, box dimension}
+\thanks{\copyright\ 2026 Jianuo Xu. Distributed under the Creative Commons Attribution 4.0 International License.}
+\begin{document}
+\begin{abstract}
+We consider the unforced surface quasi-geostrophic equation with
+dissipation $\nu(-\Delta)^{\beta/2}$ on the plane or the square torus.
+For $2/3\le\beta<1$ we bound the local upper box dimension of the
+space-time singular set of bounded suitable solutions by $5-3\beta$
+and prove that its Hausdorff measure at that exponent vanishes.
+Both statements use the ordinary Euclidean metric. Almost every
+spatial section has locally zero upper Minkowski content in
+dimension $4-3\beta$. An independent Lean~4 proof establishes
+these statements for a real-space formulation with one translated
+entropy power.
+The method follows scalar oscillations in cylinders transported by
+averaged velocities. A small local pair energy reduces the oscillation
+even when the rescaled diffusivity is very small. Iterating this estimate
+reaches a cylinder where dissipation controls the drift.
+We also prove a test at a single earlier time and a lower bound on
+the gradient in shrinking balls about any first singular point.
+There is no smallness condition on the solution in the ambient energy class.
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{entropy}
+\input{chart}
+\input{slice}
+\input{dimension}
+\input{smoothing}
+\input{intrinsic}
+\input{regular}
+\input{first}
+\input{lifts}
+\input{references}
+\end{document}

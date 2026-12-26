@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PartialSQG.moving_cylinders",
+    "PartialSQG.dissipative_sqg",
+    "PartialSQG.covering_count",
+    "PartialSQG.exceptional_times"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

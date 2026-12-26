@@ -1,0 +1,209 @@
+% Copyright (c) 2026 Jianuo Xu. CC BY 4.0.
+\section{Propagation from one earlier time}\label{sec:slice}
+
+The test in this section requires information at a single spatial
+center and a single time. No radius smaller than $r$ enters the test.
+We work on a fixed slab as in Definition~\ref{def:suitable}, with
+$M\ge1$ bounding the scalar in $L^\infty$ and $L^\infty_t L^2_x$.
+Fix the parameters
+\begin{equation}\label{eq:slicepar}
+ q\ge 2/\beta,\qquad z=1-2/q,\qquad 0<b_1<2/q,\qquad 0<\xi<\beta.
+\end{equation}
+Here and below $q$ is finite. Put $B_L^*=\max(1,(rL/r^\xi)^{b_1})$
+and $W_L=L B_L^*$ for $L=1,2,4,\ldots$.
+
+\begin{thm}\label{thm:slice}
+For all sufficiently small $r>0$ suppose the interval from
+$t_*-2r^\beta$ to $t_*+r^\beta$ lies in the slab.
+For some Lebesgue time $t_0\in(t_*-2r^\beta,t_*-r^\beta)$ let
+$x_0=X_r(t_0)$ for the path \eqref{eq:center}.
+There is a constant $\delta_0>0$ such that if, simultaneously
+for $L=1,2,4,\ldots$ and $R=rL$,
+\begin{equation}\label{eq:slice}
+ \left(\fint_{B_{2R}(x_0)}
+    |\theta(t_0)-\bar\theta_R(t_0,x_0)|^q\right)^{1/q}
+                   \le \delta_0 r^a L^z B_L^* ,
+\end{equation}
+then the tube
+\[
+         |t-t_*|<c r^\beta,\qquad |x-X_r(t)|<cr
+\]
+is regular. The same assertion holds on the backward part up
+to $t_*$ if only the slab to its left is available.
+Here $c,\delta_0$ depend on the parameters and $\phi$, and the
+threshold on $r$ may also depend on $M$.
+\end{thm}
+
+At $q=2/\beta$ the right hand side is just $\delta_0 R^a$
+when $R\le r^\xi$. The test allows an increase at larger radii.
+The Lebesgue times can be chosen independently of the path and
+of $r$. Take Lebesgue points in $L^q$ on a countable exhaustion
+of physical space by balls. These remain Lebesgue points for
+localized powers after any fixed translation along a continuous
+path, by translation continuity at the time in question, the
+triangle inequality and the slab bound.
+
+\begin{proof}
+Use the same path $X_r$ for every $L$. In the coordinates of
+Section~\ref{sec:chart} on $-2<s<1$, write
+\[
+ f(s,y)=r^{-a}\theta(t,X_r(t)+ry),\qquad
+ V(s,y)=r^{-a}(u(t,X_r(t)+ry)-\bar u_r(t,X_r(t))).
+\]
+Thus $f$ solves the unit-diffusivity equation with drift $V$.
+Let $\psi$ be a smooth cutoff equal to one in $B_1$, supported in
+$B_2$, with values in $[0,1]$. Set
+\begin{align}
+ m_L(s)&=\int\phi_L f(s),\qquad w_L=f-m_L,\qquad
+ k_L=W_L^{-q}\int\psi(y/L)^2 |w_L|^q\dd y,\nonumber\\
+ K^q&=\sup_L k_L,\qquad d_L=W_L^{-q}\mathcal P_q(f;B_L).
+                                                    \label{eq:locals}
+\end{align}
+For fixed $r$, $k_L\le C_r L^{2-q}$ uniformly in time. Also
+$\sup_L\int_{-2}^1 d_L\dd s<\infty$. Indeed, bound $q$th powers of
+differences by squares times $(2Mr^{-a})^{q-2}$. The square
+difference density has time integral over $B_L$ at most
+$C_r(1+L^2)$ by the slab energy, also for a periodic lift.
+No uniform estimate in $r$ is used in these two assertions.
+
+\smallskip\noindent
+\emph{Velocity at the two ranges of radii.}
+For each dyadic $D\ge L$,
+\begin{equation}\label{eq:telescoping}
+ \|w_L\|_{L^q(B_D)}\le C K W_D,\qquad
+ \fint_{B_D}|w_L|\le C K W_D D^{-2/q}.
+\end{equation}
+Indeed the difference between $m_D$ and $m_{2D}$ is bounded by
+$C K W_{2D} D^{-2/q}$. These bounds sum geometrically up to scale
+$D$, since $W_D D^{-2/q}$ grows at least as a power $z>0$.
+It grows at most as a power $z+b_1<1$. Hence
+\begin{equation}\label{eq:telescopefar}
+ \sum_{i\ge0}2^{-i}\fint_{B_{2^{i+3}L}}|w_L|
+             \le C K W_L L^{-2/q}.
+\end{equation}
+
+On $B_{2L}$ we have a decomposition
+\begin{equation}\label{eq:velocity}
+ V/L=v_1+v_2,\qquad \|v_1\|_{L^P(B_{2L})}+\|v_2\|_\infty
+                      \le C K+o_r(1)
+\end{equation}
+where $P\ge2/\beta$ takes one of two fixed values. The small
+term is uniform in $L$ and time. For $R\le r^\xi$ use $P=q$ and
+$v_1=L^{-1}\RR(\mathbf1_{B_{8L}}w_L)$. Equation
+\eqref{eq:telescoping} and $W_{8L}\le8^{1+b_1}L$ give the required
+unnormalized norm. Its average at radius one is bounded by $CK$.
+The separated difference of kernels costs at most
+$C K W_L L^{-1-2/q}$ by \eqref{eq:telescopefar}. This accounts
+for the remaining part of the velocity.
+
+For $R>r^\xi$ choose $P$ so large that
+$\beta-\xi-2(1-\xi)/P>0$. Bounded scalar amplitude gives
+\begin{equation}\label{eq:velmean}
+ \left(\fint_{B_{2R}(x)} |u-\bar u_R(t,x)|^P\right)^{1/P}
+      \le C_P M,\qquad
+ |\bar u_R|\le C M(1+\log^+(1/R)).
+\end{equation}
+The first follows by the same local and far splitting as
+\eqref{eq:rx}, with constant growth, taking the mean at radius
+$R$. For the second telescope up to one and bound means at
+$R\ge1$ by the $L^2$ norm, using periodicity as needed.
+Take $v_1$ to be the scaled difference from this radius-$R$
+average. Its $L^P$ norm is at most
+\[
+ C_P M\frac{r^\beta}{R} L^{2/P}
+     \le C_P M r^{\beta-\xi-2(1-\xi)/P}.
+\]
+The difference of the two averaged velocities, after scaling,
+is bounded by $C M r^{\beta-\xi}(1+|\log r|)$. This proves
+\eqref{eq:velocity}.
+
+\smallskip\noindent
+\emph{The scalar reference.}
+Suppose $K\le\eta$ almost everywhere on an interval, with
+$\eta\in(0,1)$ to be chosen. Take $r$ so small that the remainder
+in \eqref{eq:velocity} is at most $\eta$. Use a cutoff $\omega_L$
+equal to one on $B_{4L}$ and supported in $B_{8L}$, obtained
+by dilating a fixed smooth cutoff. The equation for $w_L$ on
+$B_{2L}$ is
+\[
+  \partial_s w_L+V\cdot\nabla w_L+
+           \Lambda^\beta(\omega_L w_L)=g_L,\qquad
+  |g_L|\le C K W_L L^{-2/q}.
+\]
+Indeed $-m_L'$ supplies the $\phi_L$-average of transport and
+diffusion. Testing transport against $\phi_L$ costs
+$C\fint_{B_L}|V/L||w_L|\le C\eta K W_L L^{-2/q}$ by
+\eqref{eq:velocity} and $L\ge1$. Test the truncated diffusion
+against $\Lambda^\beta\phi_L$. For the exterior subtract the
+$\phi_L$-average before estimating. The difference kernel is
+bounded by $C L |y'|^{-3-\beta}$ for $|y'|\ge4L$.
+The two diffusion terms together cost $C L^{-\beta}K W_L L^{-2/q}$
+by \eqref{eq:telescoping}--\eqref{eq:telescopefar}.
+For fixed $r,L$ the reference is Lipschitz by the weak equation.
+The shifted entropy has source $F'_q(w_L)g_L$.
+
+\smallskip\noindent
+\emph{Absorption at the critical exponent.}
+Test the shifted entropy against $\psi(y/L)^2$. The fractional
+pairing controls $c W_L^q d_L$ up to an error at most
+$C L^{-\beta}\|w_L\|_{L^q(B_{8L})}^q$. For pairs in $B_{8L}^2$
+this follows by orienting the cutoffs as in the proof of
+\eqref{eq:upgraded}. The integral of the error kernel on a ball of
+radius $16L$ is bounded by
+$C L^{-1}\int_0^{16L}\rho^{-\beta}\dd\rho$.
+Pairs with the second point outside $B_{8L}$ contribute
+nonnegatively for the truncated field. The integral of the source
+is at most $C K^q W_L^q$ by \eqref{eq:telescoping}.
+For transport,
+\begin{align*}
+ \int_{B_{2L}} |V/L||w_L|^q
+ &\le C\eta\left(\|w_L\|_{L^{qP/(P-1)}(B_{2L})}^q
+                       +\|w_L\|_{L^q(B_{2L})}^q\right)\\
+ &\le C\eta (W_{2L}^q d_{2L}+K^q W_L^q).
+\end{align*}
+Here $P\ge2/\beta$ ensures $qP/(P-1)\le2q/(2-\beta)$.
+At the upper exponent the fractional Sobolev estimate for
+$W^{\beta/q,q}$ costs the pair integral plus
+$C L^{-\beta}\|w_L\|_{L^q(B_{2L})}^q$. Interpolate with the
+unnormalized $L^q$ norm for intermediate exponents. Differences
+remove the choice of $m_L$. Since $W_{2L}/W_L\le2^{1+b_1}$, we obtain
+\begin{equation}\label{eq:propenergy}
+ k_L(s)+c\int_{s_0}^s d_L
+ \le k_L(s_0)+C\int_{s_0}^s K^q+C\eta\int_{s_0}^s d_{2L},
+ \qquad s_0=(t_0-t_*)/r^\beta .
+\end{equation}
+All these inequalities hold at common Lebesgue points. Discard
+$k_L(s)$ and take the supremum of the integrals over $L$, which
+is finite for fixed $r$. Choose $\eta$ small to absorb the last
+term. Substitute back into \eqref{eq:propenergy} and apply Gronwall
+on an interval of length at most three to obtain
+\begin{equation}\label{eq:gronwall}
+      K(s)^q+\sup_L\int_{s_0}^s d_L\le C K(s_0)^q .
+\end{equation}
+
+\smallskip\noindent
+\emph{Time representatives.}
+The assumption $K\le\eta$ propagates. Indeed for fixed $r,L$ the
+local entropy, without absorption, gives $k'_L\le h_L$ in
+distributions for some $h_L\in L^1$ on this interval. All terms
+have this integrability by the fixed-scale boundedness, local
+energy and the pairing in Definition~\ref{def:suitable}.
+Thus between any two ordered Lebesgue points the increase
+is at most the intervening integral of $|h_L|$.
+The bound $C_r L^{2-q}$ puts all sufficiently large indices
+below $(\eta/4)^q$. For the remaining finite family the absolute
+continuity of these integrals provides a common positive time
+increment over which $K$ can grow from at most $\eta/2$ to at
+most $\eta$. By \eqref{eq:slice}, $K(s_0)\le C\delta_0$.
+Choose $\delta_0$ so that \eqref{eq:gronwall} always returns
+$K\le\eta/2$. Starting at $s_0$ and then at common Lebesgue
+points in the second half of each increment proves
+\eqref{eq:gronwall} throughout.
+
+Finally take $\max(a,z+b_1)<\sigma<1$ and $a<\gamma<\sigma$.
+Equation \eqref{eq:telescoping} at $L=1$ bounds
+$\mathcal X(f-m_1)$ by $CK$ using dyadic enlargement. The
+integral of $d_{16}$ controls the pair part of \eqref{eq:chartenergy}
+since $W_{16}\le16^{1+b_1}$. Decrease $\delta_0$ once more and
+apply Proposition~\ref{prop:chart}.
+\end{proof}

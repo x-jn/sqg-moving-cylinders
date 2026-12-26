@@ -1,0 +1,188 @@
+% Copyright (c) 2026 Jianuo Xu. CC BY 4.0.
+\section{Introduction}
+
+\subsection{The question}
+Let $\xx$ be the plane or the flat square torus of period $2\pi$.
+Write $J(x_1,x_2)=(-x_2,x_1)$. We study the real unforced equation
+\begin{equation}\label{eq:sqg}
+ \partial_t\theta+\divg(u\theta)+\nu\Lambda^\beta\theta=0,\qquad
+ u=\RR\theta=J\nabla\Lambda^{-1}\theta,\qquad
+ \Lambda=(-\Delta)^{1/2},
+\end{equation}
+with $\nu>0$ and $0<\beta<1$. The velocity operator has order
+zero and is divergence free. A scalar oscillation of size $A$
+at length $r$ induces a transport rate of order $A/r$, whereas
+the dissipative rate is $\nu r^{-\beta}$. Equating the two
+suggests the critical spatial exponent $a=1-\beta$.
+On the plane the fixed-coefficient scaling is
+$\theta_\lambda(t,x)=\lambda^{\beta-1}
+\theta(\lambda^\beta t,\lambda x)$. Local changes of scale on
+a periodic lift change the period. No dilation by a nonintegral
+factor is used as a self-map of a fixed torus.
+
+At the critical exponent $\beta=1$, Kiselev, Nazarov and Volberg
+\cite{KNV} used preserved moduli of continuity and Caffarelli
+and Vasseur~\cite{CV} used local energy estimates and oscillation
+reduction. A logarithmically supercritical regime is accessible
+to the modulus method~\cite{DKV}. For a fixed power $\beta<1$
+the maximum principle alone bounds $A$ independently of $r$,
+while the amplitude suggested by the balance tends to zero.
+There are global results for special large data, for example
+\cite{ZL}, and a sufficient regularity criterion above the
+critical H\"older exponent~\cite{CW}. Here we ask how large the
+set can be where this local criterion fails for energy solutions
+with no smallness condition on the datum.
+
+\subsection{Main results}
+We consider solutions bounded on interior time slabs, with finite
+energy there and local entropy inequalities for the powers of
+every constant translate of the scalar. Definition~\ref{def:suitable}
+states the assumptions explicitly. Proposition~\ref{prop:exist}
+constructs such solutions from arbitrary $L^2$ data on either
+domain. Write $\Sigma$ for the complement of the open set on
+which $\theta$ is locally uniformly H\"older in space with
+exponent strictly above $1-\beta$. Proposition~\ref{prop:classical}
+shows that this is precisely the failure set for local classical
+regularity. We use the ordinary Euclidean metric in space-time,
+with the local quotient metric on the torus.
+
+\begin{thm}\label{thm:main}
+Suppose $2/3\le\beta<1$ and let $\theta$ be a bounded suitable
+solution of \eqref{eq:sqg}. Set $d=5-3\beta$. Then
+\[
+       \HH^d(\Sigma)=0,\qquad
+       \overline{\dim}_{\rm box}(\Sigma\cap K)\le d
+\]
+for every compact interior space-time set $K$. For almost every
+time $t$ the spatial section $\Sigma_t$ has zero upper Minkowski
+content at dimension $4-3\beta$, locally in space.
+\end{thm}
+
+For a bounded set in ambient dimension $n$, zero upper Minkowski
+content at dimension $s$ means that the volume of its open
+$r$-neighborhood is $o(r^{n-s})$. Upper box dimension is the
+limit superior of $\log N_r/\log(1/r)$ with $N_r$ the least
+number of radius-$r$ balls covering the set, taking dimension
+zero for the empty set. The full space-time neighborhood estimate
+\eqref{eq:volume} has a logarithmic loss. We obtain exact
+$d$-dimensional Hausdorff measure zero by separately controlling
+the speed of averaged trajectories.
+For $\beta>2/3$, Theorem~\ref{thm:gauge} proves the stronger
+zero-measure statement for the gauge
+\[
+                r^d\log(1/r)\log(e\log(1/r)) .
+\]
+At $\beta=2/3$ the assertion is zero three-dimensional measure.
+For $\beta=3/4$ the space-time bound is $11/4$ and the almost
+everywhere spatial bound is $7/4$. The estimates allow singular
+points and exceptional times. In particular they give neither a
+finite-time singular solution nor global classical regularity for
+arbitrary smooth data.
+
+Theorem~\ref{thm:lift} proves the same dimension bounds using a
+single translated entropy power $4/(2-\beta)$, a local integral
+bound on the dissipation and a velocity defined by subtracting a
+far kernel. It also bounds the exceptional times for spatial
+sections. Its Lean~4 proof works directly with moving tests and
+spatial finite differences. Section~\ref{sec:lifts} identifies
+the solutions of Definition~\ref{def:suitable} with members of this
+larger class, including the periodic case.
+
+Related work on the torus~\cite[Theorems~1.1 and~1.2]{XuTS}
+gives lower bounds on the Fourier spectrum at a possible first
+loss of smoothness. These bounds concern the entire spatial
+domain at the endpoint of a classical trajectory. The present
+argument localizes the dissipation along moving paths and
+counts bad neighborhoods throughout the time interval of a
+suitable solution. It applies even when no classical interval
+preceding the point under consideration is specified.
+
+\begin{cor}\label{cor:compact}
+For $2/3\le\beta<1$ and the global solutions of
+Proposition~\ref{prop:exist},
+$\Sigma\cap\{t\ge t_0\}$ is compact for every $t_0>0$ and obeys
+the upper box bound of Theorem~\ref{thm:main}.
+\end{cor}
+\begin{proof}
+The proof of \eqref{eq:volume} only needs the scalar and $L^2$
+bounds and the integral of the homogeneous dissipation on an
+enlarged time slab. These are finite on $[t_0/2,\infty)$ by
+Proposition~\ref{prop:exist} and its positive-time bound.
+Thus one can apply that estimate to the entire indicated set
+with a margin at the lower endpoint. A neighborhood of fixed
+positive radius has finite volume, which excludes an unbounded
+sequence of separated points. The set is closed.
+\end{proof}
+
+\subsection{Relation to previous dimension estimates}
+Colombo and Haffter developed the moving-frame method for this
+problem. They use $(-\Delta)^\alpha$, so $\beta=2\alpha$.
+On the plane their first result
+\cite[Theorem 1.1 and Remark 1.2]{CH1} gave the Hausdorff
+bound $d_1=2/\beta^2+1/\beta-1$ and the same upper box bound
+away from the initial time, for $\beta>(1+\sqrt{33})/8$.
+They subsequently proved the Hausdorff bound $d_2=2/\beta^2$
+for $\beta>\sqrt{2/3}$ and raised the question of improving the
+box estimate~\cite[Theorem 1.1 and Section 1]{CH2}.
+On the common range,
+\[
+        d_1-d_2=\frac{1-\beta}{\beta},\qquad
+        d_2-d=\frac{(1-\beta)(2+2\beta-3\beta^2)}{\beta^2}>0 .
+\]
+The number $d$ is also strictly less than $4/\beta-2$, the
+Euclidean dimension proposed in \cite[Section 1.3, (8)]{CH1}.
+The prescribed anisotropic covers in (7) of that paper pose a
+different question. Our covers are Euclidean.
+
+Throughout this comparison we use failure of the spatial
+H\"older criterion, with the characterization in \cite[Section 3.4]{CH2}. The local conclusion in Section~\ref{sec:regular} specifies the time
+derivatives obtained here. We give the reduction from their
+extension inequality to the boundary pairing in
+Section~\ref{sec:entropy}. Boundedness on positive-time slabs
+is explicit here. The role of the level-set inequalities in
+deducing boundedness from weak solution hypotheses is discussed
+in \cite[Remark 3.4]{CH2}. We do not deduce it from the global
+quadratic energy inequality alone.
+
+\subsection{The mechanisms in the proof}
+The one-scale test of Proposition~\ref{prop:chart} removes both
+the averaged velocity and the scalar mean at each time. With
+the latter choice the far dissipative kernel is replaced by a
+difference with one more power of spatial decay. In a sequence
+of small tests the limit solves a linear heat equation modulo
+constants. Subtracting that solution in a second localized entropy
+inequality gives strong convergence up to the observation time,
+even at the borderline transport exponent $q=2/\beta$.
+
+A summable version of the tail test also yields a localized bound
+at a possible first singularity. Theorem~\ref{thm:first} shows that
+each fixed left singular point requires a gradient at least
+$c/(\tau\log(e/\tau))$ in a ball of radius $C\tau\log(e/\tau)$
+at every sufficiently small time $\tau$ before the endpoint.
+This conclusion concerns the original smooth evolution and holds
+for every $0<\beta<1$.
+
+Theorem~\ref{thm:slice} turns this criterion into an estimate at a
+single earlier time for all $0<\beta<1$. The test uses a family
+of nested balls about one point on the averaged flow. After
+rescaling by $r$, the permitted unnormalized $L^q$ size grows
+linearly with the radius, with a further allowance at large
+radii. All these balls follow the same fine-scale path. The
+transport error in the local entropy can then be absorbed after
+taking a supremum of time-integrated pair energies. At
+$q=4/(2-\beta)$, Sobolev--Poincar\'e reduces failure of this
+test to a spatial maximal function estimate with threshold
+comparable to $r^{-(3\beta-2)}$. Integration over the anchors
+by preservation of area gives the volume bound in
+Section~\ref{sec:dimension}.
+
+For the refinement in Section~\ref{sec:intrinsic} we change
+both the time length and the averaging scale. The length is a
+fixed small multiple of the spatial radius divided by the
+current amplitude bound. In these variables diffusion is weak at
+the first scales. The two cutoffs in Lemma~\ref{lem:osc} give a
+uniform oscillation reduction from local energy despite that
+degeneracy. The first failed test pays for a cover by moving
+tubes. A small decrease in the derivative order makes the costs
+summable over the initial scales. We use standard fractional
+Sobolev and compactness results as in \cite{DPV,Simon}.

@@ -1,0 +1,183 @@
+% Copyright (c) 2026 Jianuo Xu. CC BY 4.0.
+\section{A logarithmic refinement by varying the time scale}
+\label{sec:intrinsic}
+
+Here $2/3<\beta<1$, $d=5-3\beta$. The local oscillation result
+of Section~\ref{sec:smoothing} allows a smaller derivative order
+than the one in the energy. This gives a summable estimate over
+the initial radii of a family of covers. We prove the following
+refinement. For a gauge $g$ write $\HH^g$ for the Hausdorff
+measure using cost $g(\operatorname{diam} U)$.
+
+\begin{thm}\label{thm:gauge}
+Let $W:[1,\infty)\to[1,\infty)$ be nondecreasing with
+$\log W(t)=o(t)$ and $\int_1^\infty W(t)^{-1}\dd t=\infty$.
+If $g(r)=r^d W(\log(1/r))$ is nondecreasing for sufficiently
+small positive $r$, then $\HH^g(\Sigma)=0$.
+In particular one can take $W(t)=t\log(e t)$.
+\end{thm}
+
+Fix
+\[
+  2-2\beta<b<\beta,\qquad \kappa=(2-b)/\beta<2,\qquad
+  a<\eta<1,\qquad 0<\mu<1/64,\quad \mu^{1-\eta}<1/8.
+\]
+Work on the enlarged slab used above with $A_0=1+2M$. Let $m$
+be a large positive integer. Define
+\begin{align}
+ R_0&=\mu^m,\quad R_j=\mu^j R_0,\quad A_j=A_0\mu^{\eta j},\nonumber\\
+ \ell_j&=\lambda R_j/A_j,\qquad
+       \eps_j=\ell_j/R_j^\beta=\lambda R_j^a/A_j ,
+                                               \label{eq:intrinsic}
+\end{align}
+where $\lambda\in(0,1]$ is a sufficiently small fixed constant.
+Stop at the first $N$ with $\eps_N\ge1$. Then
+$1\le\eps_N<\mu^{a-\eta}$ and
+$A_N/R_N^a\le\lambda$. In particular $N=am/(\eta-a)+O(1)$.
+
+\subsection{A finite descent}
+At an anchor $(t_*,x_*)$ write $X_j=X_{R_j}$,
+$I_j=(t_*-\ell_j,t_*+\ell_j)$. On $-1<s<1$ take
+$t=t_*+\ell_j s$ and set
+\begin{equation}\label{eq:intrinsicfield}
+ f_j(s,y)=\frac{\theta(t,X_j(t)+R_j y)
+                         -\bar\theta_{R_j}(t,X_j(t))}{A_j}.
+\end{equation}
+Set $v_j$ similarly using the velocity. For $j<N$ they solve
+\eqref{eq:normal} with $\lambda$ and $\eps_j$. For $0\le j<N$
+we test
+\begin{equation}\label{eq:jtest}
+             \int_{-1}^1 D_b(f_j;B_{16})\dd s
+                              \le \delta\eps_j^\kappa .
+\end{equation}
+Use Lemma~\ref{lem:osc} with $C_0=1$, $h=\mu^\eta/2$
+to choose $\delta$.
+
+We claim that if all tests before $j$ hold, then
+\begin{equation}\label{eq:jgrowth}
+    |f_j(s,y)|\le(1+|y|)^\eta\quad\text{a.e.}
+\end{equation}
+It holds at zero by the slab bound. Under \eqref{eq:jgrowth}, the
+test at $j$ bounds the spatial oscillation of $\theta$ by $A_{j+1}$
+on $B_{2R_j}(X_j(t))$ for almost every $|t-t_*|<\ell_j/2$.
+Moreover $\|v_j(s)\|_{L^2(B_3)}\le C_\eta$ by \eqref{eq:rx}.
+While $|X_{j+1}-X_j|\le R_j/4$ the relative speed is at most
+$C_{\eta,\mu} A_j$ by the mean at relative scale $\mu$.
+The displacement on $I_{j+1}$ is consequently at most
+$C_{\eta,\mu}\lambda\mu^{1-\eta}R_j<R_j/4$ if $\lambda$
+is sufficiently small. This closes the first-exit argument
+in both directions.
+
+Summing adjacent displacements gives
+$|X_{j+1}-X_i|<R_i/3$ on $I_{j+1}$ for every $i\le j$.
+If $R_{i+1}\le R_{j+1}|y|\le R_i$, both the point in
+\eqref{eq:intrinsicfield} at stage $j+1$ and the support of its
+mean are in the preceding oscillation ball at $i$. Thus
+\[
+ |f_{j+1}(s,y)|\le A_{i+1}/A_{j+1}
+            =(R_{i+1}/R_{j+1})^\eta\le |y|^\eta .
+\]
+For $|y|<1$ use $i=j$ to get the bound one. Beyond $R_0$ use
+$2M\le A_0$. This proves \eqref{eq:jgrowth}. At stage $N$
+the normalized scalar for $E_{R_N}$ is bounded by
+$\lambda(1+|y|)^\eta$, since $\ell_N\ge R_N^\beta$.
+Choose $\lambda$ also small enough for Corollary~\ref{cor:oscchart}.
+Thus every singular anchor has a first failing test.
+
+\subsection{Cost of a first failure}
+Define the weighted density and its integral on the enlarged slab by
+\[
+ G_R(t,x)=\int_{|h|\le32R}
+  \left(\frac{|h|}R\right)^{\beta-b}
+     \frac{|\theta(t,x+h)-\theta(t,x)|^2}{|h|^{2+\beta}}\dd h,
+ \qquad \mathcal G(R)=\int_{J'}\int_\xx G_R .
+\]
+Since $b<\beta$, summing the geometric weights at each $h\ne0$
+gives
+\begin{equation}\label{eq:gsum}
+                    \sum_{n\ge1}\mathcal G(\mu^n)<\infty .
+\end{equation}
+If the first failure is at $j$, put
+$Q_j=\{(t,x):t\in I_j,\ |x-X_j(t)|<16R_j\}$.
+Changing variables in \eqref{eq:jtest} gives
+\begin{equation}\label{eq:resource}
+ \int_{Q_j}G_{R_j}
+   \ge \delta\,\eps_j^\kappa A_j^2\ell_j R_j^{2-\beta}
+   =\delta\lambda^2 R_j^{2+2a}\eps_j^{\kappa-1}.
+\end{equation}
+In this formula the factor $R_j^{b-\beta}$ converting the pair
+kernel to the weighted density is essential.
+
+Restrict now to one bounded part of the singular set with a uniform
+threshold in \eqref{eq:localspeed}. There are two geometric bounds.
+
+First, each first-failure path satisfies
+\begin{equation}\label{eq:uniformspeed}
+              |\dot X_j|\le C\quad\text{on } I_j .
+\end{equation}
+If $\ell_j<R_j$ use \eqref{eq:localspeed} at $R_j$ at the
+fixed spatial point $x_*$, and
+$\|\nabla\bar u_{R_j}\|_\infty\le CM/R_j$ by \eqref{eq:velmean}.
+If $\ell_j\ge R_j$ use instead the scale $\ell_j$. In this case
+\eqref{eq:jgrowth} and \eqref{eq:rx} give along the path
+\[
+ |\bar u_{\ell_j}(t,X_j)-\bar u_{R_j}(t,X_j)|
+       \le C A_j(\ell_j/R_j)^\eta
+       \le C\lambda^\eta A_0^{1-\eta}.
+\]
+In either case, with $D=\max(\ell_j,R_j)$, the speed is bounded
+by $C(1+|X_j-x_*|/D)$. Gronwall gives \eqref{eq:uniformspeed}.
+The constants are independent of $m,j$.
+
+Second, if two tubes at the same $j$ intersect, their centers
+at any common time have distance at most $C R_j$. Take lifts
+with separation at most $32R_j$ at an intersection time. If
+the separation is $Z R_j$, the relative velocity is bounded by
+\[
+        C A_j(1+Z)^{\eta+2/P},\qquad P>2/(1-\eta).
+\]
+Indeed apply \eqref{eq:rx} at the first center with exponent $P$
+and growth $\eta$, and estimate the unit average about the second
+center by the norm on a ball of radius $2+Z$. Since the power
+is less than one and $A_j\ell_j/R_j=\lambda$, Gronwall gives
+the assertion on the overlap.
+
+For each $j$ partition the anchor times into intervals of length
+$\ell_j/2$. Inside each take a maximal disjoint subfamily of
+the first-failure tubes at $j$. It is finite by \eqref{eq:resource}.
+All the anchor times in that interval belong to the time interval
+of every selected tube in it. The second bound puts each rejected
+anchor within spatial distance $CR_j$ of a selected path at the
+anchor time. By \eqref{eq:uniformspeed} the enlarged path can be
+covered by at most $C(1+\ell_j/R_j)$ ordinary balls of radius
+$C R_j$. Since $\ell_j/R_j\ge\lambda/A_0$, its total $d$-cost
+is at most
+\[
+    C\ell_j R_j^{d-1}=C R_j^{2+2a}\eps_j .
+\]
+The selected tubes from distinct time intervals have bounded
+overlap at fixed $j$, since their time lengths are $2\ell_j$
+and they are disjoint within each group. By \eqref{eq:resource}
+the full cover at starting index $m$ has $d$-cost bounded by
+\begin{equation}\label{eq:costm}
+ C_m=C\sum_{j<N}\eps_j^{2-\kappa}\mathcal G(\mu^{m+j}).
+\end{equation}
+
+At fixed $n=m+j$, the factors
+$\eps_j=(\lambda/A_0)\mu^{a n-\eta j}<1$ increase geometrically
+in $j$. Since $2-\kappa>0$, \eqref{eq:gsum} gives
+$\sum_m C_m<\infty$. Take radius exactly $C R_j$ in each group, using a common enlargement
+constant on the part under consideration. The diameters tend to
+zero, and their logarithmic inverse sizes are at most $C'm$
+since $j<N$. Their total $g$-cost is thus at most
+$C_m W(C'm)$. Its limit inferior is zero because
+$\sum_m W(C'm)^{-1}=\infty$. This proves zero gauge measure on
+each part. Finally the exceptional set for \eqref{eq:densitybound}
+has zero $g$-measure since $g(r)=o(r^\ell)$ for the $\ell<d$
+used there. This proves Theorem~\ref{thm:gauge}.
+
+\begin{rem}
+At $\beta=2/3$ the interval $2-2\beta<b<\beta$ is empty.
+The endpoint conclusion of Section~\ref{sec:dimension} uses
+one earlier slice and avoids the double sum in \eqref{eq:costm}.
+\end{rem}

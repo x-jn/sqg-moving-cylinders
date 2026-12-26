@@ -1,0 +1,270 @@
+% Copyright (c) 2026 Jianuo Xu. CC BY 4.0.
+\section{A moving regularity criterion}\label{sec:chart}
+
+We take $\nu=1$ throughout the proof. Indeed,
+$\nu^{-1}\theta(t/\nu,x)$ has coefficient one. Returning to the
+original variables multiplies amplitudes by $\nu$ and divides time
+lengths by $\nu$. The time dilation is bi-Lipschitz for each fixed
+$\nu>0$. Put $a=1-\beta$.
+
+Fix a radial nonnegative $\phi\in C_c^\infty(B_1)$ with integral one.
+Write $\bar h_R(t,x)=(\phi_R*h)(t,x)$, where
+$\phi_R(y)=R^{-2}\phi(y/R)$. At a point $(t_*,x_*)$ set
+\begin{equation}\label{eq:center}
+ \dot X_r(t)=\bar u_r(t,X_r(t)),\qquad X_r(t_*)=x_*,
+ \qquad I_r=(t_*-r^\beta,t_*+r^\beta).
+\end{equation}
+We take $\overline{I_r}$ in the solution interval. The path exists
+uniquely, since the averaged vector field and its spatial derivatives
+are bounded by the slab $L^\infty_t L^2_x$ norm times constants
+depending on $r$. The maps in the terminal spatial variable preserve
+area by the Jacobian equation. For a backward test replace $I_r$ by
+$(t_*-r^\beta,t_*)$, allowing the right endpoint of a slab with the
+stated uniform bounds.
+
+For $q\ge 2/\beta$ finite and $a<\gamma<\sigma<1$, define
+\begin{align}
+ \mathcal X(f)&=\sup_{R\ge1}R^{-\sigma}
+            \left(\fint_{B_R}|f|^q\right)^{1/q},\label{eq:spacex}\\
+ \mathcal P_q(f;B)&=\iint_{B^2}
+                \frac{|f(y)-f(z)|^q}{|y-z|^{2+\beta}}\dd y\dd z .
+\end{align}
+Throughout, averages and differences in the periodic setting use the
+plane lift. In the variables $t=t_*+r^\beta s$ put
+\[
+ F(s,y)=r^{-a}\{\theta(t,X_r(t)+r y)-\bar\theta_r(t,X_r(t))\}.
+\]
+Writing $I=(-1,1)$ or $I=(-1,0)$ respectively, define
+\begin{equation}\label{eq:chartenergy}
+ E_r=\esssup_{s\in I}\mathcal X(F(s))
+             +\left(\int_I\mathcal P_q(F(s);B_{16})\dd s\right)^{1/q}.
+\end{equation}
+
+\begin{prop}\label{prop:chart}
+There are constants $e_*,c_*>0$ and $C$ depending only on
+$\beta,q,\gamma,\sigma,\phi$ such that $E_r\le e_*$ implies
+\[
+ \esssup_{\substack{t\in I_r\\|t-t_*|<c_*r^\beta}}
+ [\theta(t)]_{C^\gamma(B_{c_*r}(X_r(t)))}\le C E_r r^{a-\gamma}.
+\]
+In particular the symmetric test yields an open regular tube.
+\end{prop}
+
+\subsection{Velocity differences}
+When $\int\phi f=0$ the Riesz transform taken modulo constants obeys
+\begin{equation}\label{eq:rx}
+ \mathcal X(\RR f-\overline{\RR f}_1(0))\le C\mathcal X(f).
+\end{equation}
+On $B_R$, $R\ge1$, use the $L^q$ estimate on the part in $B_{4R}$.
+The variation of the exterior transform across $B_R$ costs
+$C\sum_{j\ge1}2^{-j}(2^jR)^\sigma\mathcal X(f)$ by the difference
+of kernels. This proves the bound relative to the average at $R$.
+Telescope the averages from $1$ to $R$ using dyadic ratios and
+$\sigma>0$. The estimate also holds with any $1<q<\infty$,
+$0<\sigma<1$. For periodic lifts the kernel differences represent
+the periodic transform modulo constants. For instance, write
+$\Lambda^{-1}$ on nonzero modes as the integral of
+$(\pi t)^{-1/2}e^{t\Delta}$ over positive $t$. Periodization of
+the heat kernel gives the assertion for polynomials. For the
+differenced far kernel the integrated gradient difference is bounded
+by $C R|z|^{-3}$ for $|z|>4R$. Periodic smooth approximation and
+the local $L^q$ bound then give the identity for bounded fields.
+
+\subsection{Compactness and the limiting heat flow}
+Put $e=E_r\le1$. If $e=0$, the scalar is spatially constant on the
+time interval. Otherwise divide $F$ and the corresponding velocity
+difference by $e$, obtaining $f$ and $v$ with zero $\phi$-averages.
+Equations \eqref{eq:center} and \eqref{eq:rx} give
+\begin{align}
+ &\esssup_{s\in I}(\mathcal X(f(s))+\mathcal X(v(s)))
+       +\left(\int_I\mathcal P_q(f;B_{16})\dd s\right)^{1/q}\le C,
+                                                        \label{eq:unitbounds}\\
+ &\partial_s f+e\,\divg(vf)+\Lambda^\beta f
+              =\int\phi(e\,\divg(vf)+\Lambda^\beta f).\label{eq:mod}
+\end{align}
+For each $D\ge2$ choose $\chi_D$ equal to one on $B_{2D}$ and
+supported in $B_{4D}$. On $B_D$ rewrite \eqref{eq:mod} as
+\begin{equation}\label{eq:truncated}
+ \partial_s f+e\,\divg(vf)+\Lambda^\beta(\chi_D f)=g_D,
+                      \qquad |g_D|\le C_D .
+\end{equation}
+The average of the local part is bounded by testing against
+$\Lambda^\beta\phi$. The exterior term is integrated against the
+difference of its kernel and its $\phi$-average. Its absolute value
+is bounded by $C_D\int_{|y|>2D}|f(y)||y|^{-3-\beta}\dd y$.
+This cancellation is used before estimating any of the individual
+terms at infinity.
+
+Take a sequence $e_n\downarrow0$. Weak compactness on bounded sets
+and a diagonal extraction give a limit $f_\infty$ with the same
+growth bound and zero $\phi$-average. Indeed \eqref{eq:truncated} bounds
+$\partial_s f_n$ in $L^\infty(I;H^{-4}(B_D))$.
+By \eqref{eq:unitbounds}, compactness of $W^{\beta/q,q}(B_{16})$
+in $L^q$ and the compactness theorem of Simon~\cite{Simon},
+\begin{equation}\label{eq:lq}
+ f_n\longrightarrow f_\infty\quad\text{in }L^q(I\times B_{16}).
+\end{equation}
+For every compactly supported test of spatial integral zero at each
+time, the limit satisfies
+\begin{equation}\label{eq:limit}
+      \partial_s f_\infty+\Lambda^\beta f_\infty=0
+                         \quad\text{modulo spatial constants}.
+\end{equation}
+In fact the nonlinear term tends to zero locally, and the tail
+for the fractional Laplacian of the test integrated against $f_n$
+beyond $R$ is $O(R^{\sigma-1-\beta})$. The same identity holds for
+Schwartz spatial tests of integral zero. To see continuity under
+Schwartz approximation, split the singular integral for the test
+at distance one from the evaluation point $x$. Use its first
+derivatives inside, rapid decay for $|y|\ge|x|/2$ outside, and
+subtract $|x|^{-2-\beta}$ from the kernel for $|y|<|x|/2$, using
+the zero integral. This bounds the differentiated test by
+$C(1+|x|)^{-3-\beta}$ in terms of finitely many Schwartz seminorms.
+Preserve the zero integral in a compact approximation by a multiple
+of $\phi$.
+
+We give the interior estimate needed from \eqref{eq:limit}.
+Choose a common Lebesgue time $s_0\in(-7/8,-3/4)$ for a countable
+dense family of tests on all dyadic Fourier annuli, with
+$\mathcal X(f_\infty(s_0))\le C$. On each annulus the Fourier
+distribution propagates by the multiplier
+$e^{-(s-s_0)|\xi|^\beta}$, as follows by testing the linear ODE
+with the integrating factor. For $s>-1/2$ in $I$ the kernel of
+a differentiated smooth dyadic piece is bounded by
+\[
+ C_N 2^{3j} e^{-c2^{j\beta}}(1+2^j|x|)^{-N}.
+\]
+This follows by rescaling the annulus and integrating by parts.
+On any fixed ball the convolution for $j\le0$ costs at most
+$C 2^{(1-\sigma)j}$, and for $j>0$ the exponential absorbs all
+powers from the local norm. The low frequency remainder at the
+current time tends to zero after differentiation by the same
+$2^{(1-\sigma)j}$ bound. Higher spatial derivatives and further
+time derivatives of each differentiated field have the extra
+multipliers $O(2^j)$ and $O(2^{j\beta})$, respectively.
+The zero $\phi$-average fixes the constant. Thus $f_\infty$ has
+bounded derivatives of every order on fixed spatial balls for
+$s>-1/2$, with in particular
+\begin{equation}\label{eq:heatgradient}
+          \|f_\infty\|_{L^\infty_s C^1(B_{16})}\le C
+                          \quad(s>-1/2).
+\end{equation}
+
+\subsection{Subtraction of the limit at the endpoint}
+Write $w=f_n-f_\infty$, suppressing the index on $w$.
+We claim, with $I'=I\cap(-1/4,1)$,
+\begin{equation}\label{eq:upgraded}
+ \esssup_{s\in I'}\|w(s)\|_{L^q(B_5)}^q
+              +\int_{I'}\mathcal P_q(w;B_5)\dd s\longrightarrow0 .
+\end{equation}
+Apply the shifted inequality of Section~\ref{sec:entropy} with
+shift $f_\infty$ on $B_7$ and use \eqref{eq:truncated} with $D=8$.
+The fractional term becomes $F'_q(w)\Lambda^\beta(\chi_8 w)$.
+Apart from $-e_n v_n\cdot\nabla f_\infty$ the scalar source is
+uniformly bounded there, by \eqref{eq:truncated} and the local smooth
+bounds for $f_\infty$. Use a spatial cutoff equal to one on $B_5$,
+supported in $B_6$, and a time cutoff rising in $(-1/2,-1/4)$.
+The time cutoff term and bounded source tend to zero by
+\eqref{eq:lq}.
+Writing $q'=q/(q-1)$, the term with $\nabla f_\infty$
+costs $O(e_n)$ by H\"older. The transport on the cutoff costs at most
+\[
+ C e_n\|v_n\|_{L^\infty_s L^q(B_6)}
+        \int_{I\cap(-1/2,1)}\|w(s)\|_{L^{q q'}(B_6)}^q\dd s
+          \le C e_n .
+\]
+Here $q'\le2/(2-\beta)$. We used the continuous Sobolev embedding
+of $W^{\beta/q,q}$ including equality, and the given pair energy
+in \eqref{eq:unitbounds}.
+
+For clarity, orient each pair in the fractional term so that the
+spatial cutoff is larger at the first point. On $B_{16}^2$ the part
+with the smaller cutoff at both points is nonnegative and controls
+$\mathcal P_q(w;B_5)$ by monotonicity of $F'_q$. The difference
+of cutoffs leaves a kernel bounded by $C |y-z|^{-1-\beta}$ times
+$|w(y)|^{q-1}(|w(y)|+|w(z)|)$. Its integral tends to zero by
+\eqref{eq:lq} and $\beta<1$. Outside $B_{16}$ the kernel is
+separated from the support of the test and the exterior integral
+is bounded using \eqref{eq:unitbounds}, with the fixed truncation.
+It is multiplied by a locally integrable power $|w|^{q-1}$ tending
+to zero in $L^1$. A variable terminal cutoff now gives
+\eqref{eq:upgraded}. This step uses the local entropy inequality
+only at the single power $q$.
+
+\subsection{Iteration}
+Choose $0<\mu<1/64$ with $\mu^\beta<1/4$.
+In the normalized cylinder the smaller center solves
+$Y'=e_n\bar v_{n,\mu}(s,Y)$ with $Y(0)=0$. It stays within
+$C_\mu e_n$ of zero for $|s|<\mu^\beta$, by \eqref{eq:unitbounds}
+until a first exit from $B_1$.
+On radii $\mu\le R\le1$, replacing $f_n$ by $f_\infty$ in
+the averages and the subtracted mean at $\mu$ costs $o(1)$ by
+\eqref{eq:upgraded}, for fixed $\mu$. By \eqref{eq:heatgradient}
+the resulting weighted averages cost at most
+$C\sup_{\mu\le R\le1}(\mu/R)^\sigma R=C\mu^\sigma$.
+For $R\ge1$ the averages over shifted balls satisfy the original
+growth bound up to a constant, and the subtracted mean is bounded by
+$C+o(1)$. For the pair energy the $q$th power before amplitude
+rescaling has factor $\mu^{-2}$ times the integral over the new
+time interval and the moving ball of radius $16\mu$. This is
+$O(\mu^q)+o(1)$ by \eqref{eq:heatgradient} and
+\eqref{eq:upgraded}. Consequently
+\[
+          \limsup_n E_{\mu r}/e_n\le C\mu^{\sigma-a}.
+\]
+Here each $r$ belongs to the corresponding member of the sequence.
+Choosing $\mu$ first and then reducing the smallness threshold
+gives, for both forms of the test,
+\begin{equation}\label{eq:excess}
+ E_{\mu r}\le\mu^{\gamma-a}E_r
+                       \qquad\text{whenever }E_r\le e_0 .
+\end{equation}
+
+To obtain a full neighborhood, start a backward test of radius
+$1/2$ at any endpoint $(s,z)$ with $|z|<1/2$, $s\in I$ and
+$|s|<(1-2^{-\beta})/2$ in the parent variables. Here we use the
+parent fields before division by $e$. Its path stays in $B_1$
+by the same argument. Inclusions of balls, the difference of the
+averages and \eqref{eq:unitbounds} bound this first test by $C e$.
+Reduce $e_*$ to make this at most $e_0$. Thus the backward tests
+at $b_j=\mu^j/2$ have size at most $C e b_j^{\gamma-a}$.
+
+At every fixed scale the bounded solution has a weakly continuous
+representative in local $L^q$ by Section~\ref{sec:entropy}.
+Spatial translation by the continuous path preserves this property.
+Hence lower semicontinuity gives at the endpoint itself
+\[
+ \left(\fint_{B_{b_j}(z)} |F(s,y)-\bar F_{b_j}(s,z)|^q\dd y
+                                      \right)^{1/q}
+        \le C e b_j^\gamma .
+\]
+The estimates extend to intermediate radii by inclusion and replacing
+the mean. On concentric balls the successive averages then differ
+by at most $C_\mu e b_j^\gamma$. Their limits give a representative.
+Comparing the averages at two centers using a containing ball of
+radius comparable to the distance gives the claimed spatial
+H\"older estimate on a smaller ball. This comparison takes place
+at a single time and does not require a temporal embedding.
+Rescaling proves Proposition~\ref{prop:chart}.
+
+\begin{cor}\label{cor:oscchart}
+Suppose that for $|s|<1$ in the variables of \eqref{eq:chartenergy}
+we have $|F(s,y)|\le h(1+|y|)^\eta$ with $a<\eta<1$.
+For sufficiently small $h$ depending only on the exponents and
+$\phi$, the center is regular.
+\end{cor}
+\begin{proof}
+Take any $q\ge2/\beta$ and $\max(\gamma,\eta)<\sigma<1$ with $\gamma>a$.
+By \eqref{eq:rx}, the relative velocity is $O(h)$ in every fixed
+local $L^q$ norm. Equation \eqref{eq:truncated} for $F$, with
+nonlinear coefficient one, has source bounded by $C_D(h+h^2)$.
+On any fixed ball and any shorter time interval, the localized
+$q$ entropy used for \eqref{eq:upgraded}, now without subtracting
+a limit, bounds the integrated pair energy by $C(h^q+h^{q+1})$.
+Indeed the transport is bounded directly by the pointwise bound
+on $F$ and the local velocity norm.
+The center for radius $1/2$ stays within $Ch$ of zero by
+\eqref{eq:rx}. The pair bound on $B_{10}$ for $|s|<2^{-\beta}$
+and the growth estimate give size at most $Ch$ at this new scale.
+Proposition~\ref{prop:chart} applies.
+\end{proof}

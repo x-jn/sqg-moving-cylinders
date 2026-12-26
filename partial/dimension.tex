@@ -1,0 +1,186 @@
+% Copyright (c) 2026 Jianuo Xu. CC BY 4.0.
+\section{Counting the singular set}\label{sec:dimension}
+
+Let $2/3\le\beta<1$, $q=4/(2-\beta)$ and $d=5-3\beta$.
+The inequality $q\ge2/\beta$ is precisely the restriction on $\beta$.
+Take, for example, $b_1=1/(2q)$ and $\xi=\beta/2$ in
+Theorem~\ref{thm:slice}. Work on nested time slabs $J\Subset J'$
+inside the domain, taking $r$ sufficiently small. For $R>0$ define
+\begin{equation}\label{eq:density}
+ \D_R(t,x)=\int_{|h|\le4R}
+       \frac{|\theta(t,x+h)-\theta(t,x)|^2}{|h|^{2+\beta}}\dd h .
+\end{equation}
+The full density $\D_\infty$ belongs to $L^1(J'\times\xx)$.
+For a torus this follows by unfolding the fractional kernel, or
+by integrating each Fourier mode against the plane difference
+kernel. Hence $\|\D_R\|_1\to0$ as $R\downarrow0$.
+
+\subsection{Bad slices and bad anchors}
+Write $\mathcal N_r$ for the set in $J'\times\xx$ failing at least
+one inequality \eqref{eq:slice} centered at the point in question.
+By Sobolev--Poincar\'e at order $\beta/2$,
+\[
+ \|\theta(t)-\bar\theta_R(t,x)\|_{L^q(B_{2R}(x))}^2
+               \le C\int_{B_{2R}(x)} \D_R(t,y)\dd y .
+\]
+Thus a failure implies, at $R=rL$,
+\begin{equation}\label{eq:badcondition}
+   \delta_0^2
+    < C r^{3\beta-2}(B_L^*)^{-2}\fint_{B_{2R}(x)} \D_R(t,y)\dd y .
+\end{equation}
+Indeed $2-4/q-2a=3\beta-2$ and $2-4/q=2z$.
+
+For $R\le r^\xi$ apply the spatial maximal inequality of weak
+type $(1,1)$ to $\D_{r^\xi}$ at each time. The estimate for small
+balls on the torus follows on a fixed finite union of adjacent
+period cells. For $2^j r^\xi<R\le2^{j+1}r^\xi$, $j\ge0$, enlarge
+the ball and the cutoff to the upper radius at a bounded cost.
+Integrate over centers, using invariance under translation on both
+domains. For every time interval $I\subset J'$ we have proved
+\begin{align}
+ |\mathcal N_r\cap(I\times\xx)|&\le C r^{3\beta-2} \int_I H_r(t)\dd t,
+                                                    \label{eq:countn}\\
+ H_r(t)&=\int_{\xx}\left(\D_{r^\xi}
+      +\sum_{j\ge0}2^{-2b_1j}\D_{2^{j+1}r^\xi}\right)(t,y)\dd y .
+                                                     \label{eq:hr}
+\end{align}
+The integral of $H_r$ over $J'$ tends to zero by dominated convergence.
+
+For an anchor $(t_*,x_*)\in J\times\xx$ let $t_s=t_*+r^\beta s$.
+Consider the measurable set $\B_r$ of anchors satisfying
+\[
+           \int_{-2}^{-1}\mathbf1_{\mathcal N_r}
+                       (t_s,X_r(t_s))\dd s=1 .
+\]
+For fixed $s$ the translation in time preserves length and the map
+in space for each pair of times preserves area. Hence
+\begin{equation}\label{eq:badanchors}
+           |\B_r|\le|\mathcal N_r|=o(r^{3\beta-2}).
+\end{equation}
+Outside $\B_r$ there is a common Lebesgue time satisfying
+\eqref{eq:slice}. Theorem~\ref{thm:slice} gives an open regular tube.
+In particular
+$\Sigma\cap(J\times\xx)\subset\B_r$ for every sufficiently small
+$r$. At $\beta=2/3$ this already proves the zero measure assertion.
+
+\subsection{From moving tubes to Euclidean covers}
+By \eqref{eq:velmean} every regular tube just obtained contains
+the ordinary open ball about its anchor of radius $c_M r/\log(e/r)$
+for a sufficiently small constant $c_M$. If $K$ is compact in the
+interior of the slab, then
+\begin{equation}\label{eq:volume}
+ \left|\{z:\operatorname{dist}(z,\Sigma\cap K)<c_M r/\log(e/r)\}\right|
+                                                =o(r^{3\beta-2}) .
+\end{equation}
+Indeed every anchor in that neighborhood belongs to $\B_r$.
+Packing disjoint balls of half that radius gives upper box
+dimension at most $3-(3\beta-2)=d$.
+
+To recover the exact Hausdorff measure we bound the averaged speed
+on countably many parts of the singular set. For any
+$3-\beta<\ell<d$, define the finite measure
+\[
+  \dd\omega(t,x)=
+       \int_{\R^2}\frac{|u(t,x+h)-u(t,x)|^2}{|h|^{2+\beta}}\dd h
+                         \dd x\dd t
+\]
+on the enlarged slab. Finiteness follows from the $L^2$ multiplier
+bound. Outside a set of finite $\HH^\ell$ measure on the fixed slab,
+hence of zero $\HH^d$ measure, for all sufficiently
+small $R$,
+\begin{equation}\label{eq:densitybound}
+             \omega(B^{(3)}_{10R}(t_*,x_*))\le R^\ell ,
+\end{equation}
+where the ball is Euclidean in space-time. Indeed failure at
+arbitrarily small radii gives a cover of finite $\ell$-cost by
+the disjoint ball covering lemma.
+
+For dyadic $R$ let $U_R=\bar u_R-\bar u_{2R}$. For any sufficiently
+large finite $m$ we have
+\begin{align}
+ |U_R(t,x)|^2&\le C R^{\beta-2}
+    \int_{B_{2R}(x)}\int_{\R^2}
+      \frac{|u(t,y+h)-u(t,y)|^2}{|h|^{2+\beta}}\dd h\dd y ,
+                                                \label{eq:jump}\\
+ \|\partial_t U_R\|_\infty&\le C_m R^{-1-2/m} \quad (0<R<1).
+                                                \label{eq:spike}
+\end{align}
+For \eqref{eq:jump} apply Jensen to the two averages, comparing
+separations at most $4R$ with the fractional kernel.
+For \eqref{eq:spike} use
+$\partial_t u=-\divg\RR(u\theta)-\Lambda^\beta u$, with $\RR$
+acting on each flux component. The two undifferentiated fields
+$\RR(u\theta),u$ are bounded in $L^\infty_t L^m_x$ by the slab
+bounds and Riesz estimates. For the divergence term use the
+$L^{m'}$ norm of the differentiated averaging kernel. The fractional
+term costs $C_m R^{-\beta-2/m}$ by splitting the plane integral
+at $R$, using the suprema of the averaged field and its gradient.
+This also proves \eqref{eq:spike} on periodic lifts.
+
+Choose $\epsilon_1>0$ and $m$ with
+$3-\beta+3\epsilon_1+2/m<\ell$.
+If $|U_R|>R^{\epsilon_1}$ anywhere in $B_{4R}^{(3)}(t_*,x_*)$,
+then at the same spatial point this increment persists at half
+height for a time of at least $c R^{1+\epsilon_1+2/m}$ by
+\eqref{eq:spike}. By \eqref{eq:jump} the left hand side of
+\eqref{eq:densitybound} is at least
+$c R^{3-\beta+3\epsilon_1+2/m}$, a contradiction for small $R$.
+On each set where \eqref{eq:densitybound} holds below a fixed
+threshold, summing increments from dyadic $r$ to a fixed scale
+therefore gives a uniform bound
+\begin{equation}\label{eq:localspeed}
+  \sup_{B_{4r}^{(3)}(t_*,x_*)}|\bar u_r|\le C .
+\end{equation}
+The finitely many large scales are covered by \eqref{eq:velmean}.
+By the latter estimate on increments between comparable radii
+(the same mean oscillation bound), \eqref{eq:localspeed} holds
+for arbitrary small $r$ as well, enlarging to the next dyadic
+radius.
+
+For each of these sets intersected with $\Sigma\cap K$, its
+$c' r$-neighborhood lies in $\B_r$ for $c'>0$ sufficiently small
+depending on the set. To see this, connect an anchor in the
+neighborhood to the time of the nearby singular point along
+\eqref{eq:center}. Up to a first exit from the ball in
+\eqref{eq:localspeed}, the displacement is at most $Cc'r$.
+Choosing $(1+C)c'<\min(1,c)$ prevents exit and puts the singular
+point inside the regular tube if the anchor is outside $\B_r$.
+Thus \eqref{eq:badanchors} gives zero upper Minkowski content at
+dimension $d$ on each such set. The countable union and the
+exceptional set in \eqref{eq:densitybound} have zero $\HH^d$
+measure. Exhaustion proves the full Hausdorff assertion.
+
+\subsection{Spatial sections}
+Write $\Sigma_t=\{x:(t,x)\in\Sigma\}$, and let $U_r^x$ denote
+a spatial $r$-neighborhood. At the exact anchor time no speed bound
+is needed. Applying the same area-preserving change of variables
+to the integral defining $\B_r$ at fixed $t_*=t$ gives
+\begin{equation}\label{eq:timeslice}
+ |U_{cr}^x(\Sigma_t)|\le C r^{2\beta-2}
+             \int_{t-2r^\beta}^{t-r^\beta}H_r(s)\dd s .
+\end{equation}
+The right hand side is $o(r^{3\beta-2})$ for almost every $t$.
+Indeed, take common Lebesgue points of the spatial integrals of
+$\D_\infty$ and $\D_{2^{-j}}$, $j\ge0$, with finite full density
+and truncated densities tending to zero. For each fixed term
+in \eqref{eq:hr} use an arbitrary fixed dyadic upper cutoff and
+then send it to zero. The full density controls the summable tail.
+This proves zero upper Minkowski content at dimension $4-3\beta$
+for almost every spatial section.
+
+More precisely, for $4-3\beta<s\le2$ the times with positive
+upper spatial $s$-dimensional Minkowski content form a set of
+zero $\HH^{(4-2\beta-s)/\beta}$ measure. Indeed the finite,
+absolutely continuous measure
+$\dd m(t)=\int_\xx \D_\infty(t,x)\dd x\dd t$ must then satisfy
+\[
+ m((t-2r^\beta,t+2r^\beta))\ge c_t r^{4-2\beta-s}
+\]
+along a sequence of scales, by \eqref{eq:timeslice}.
+On each set with $c_t\ge1/n$, a disjoint interval covering
+gives finite Hausdorff measure at the indicated exponent.
+Since the exponent is strictly less than one, this set has
+zero length and hence zero $m$ measure. Repeating the covering
+inside open sets of arbitrarily small $m$ measure gives the
+claim. The estimate permits exceptional times and does not imply
+smoothness at any prescribed final instant.

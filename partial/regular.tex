@@ -1,0 +1,136 @@
+% Copyright (c) 2026 Jianuo Xu. CC BY 4.0.
+\section{Classical regularity on the open set}\label{sec:regular}
+
+We include the localization step to make precise the time regularity
+used for a nonlocal equation. The global spatial threshold goes back
+to Constantin and Wu~\cite{CW}. See also \cite[Appendix B]{CH1}
+for a local version.
+
+\begin{prop}\label{prop:classical}
+On the regular set of Definition~\ref{def:suitable} the equation
+holds classically. On each smaller cylinder the scalar is spatially
+smooth and is twice continuously differentiable in time with locally
+Lipschitz second derivative into every spatial $C^m$.
+Conversely local classical regularity implies membership in the
+regular set. Uniform spatial bounds hold up to a right endpoint
+in the backward version of Proposition~\ref{prop:chart}.
+\end{prop}
+
+\begin{proof}
+We give the details on compactly contained cylinders, using lifts
+on the torus. Shrinking a cylinder can leave the final time
+unchanged in a one-sided argument. Suppose the scalar is uniformly
+$C^\rho$ in space there, $\rho>1-\beta$ nonintegral. The velocity
+is also $C^\rho$ on a smaller cylinder, by the local Riesz estimate
+on H\"older spaces and the separated smooth kernel for the exterior.
+For the latter, spatial derivatives of positive order are integrable
+at infinity. The undifferentiated value is bounded using a fixed
+velocity average and \eqref{eq:velmean}.
+
+Choose smooth nested compactly supported spatial cutoffs $\chi,\eta$
+with $\eta=1$ near $\supp\chi$ in the smaller region.
+On the plane set $w=\chi\theta$, $U=\eta u$. Then
+\[
+ \partial_t w+U\cdot\nabla w+\nu\Lambda^\beta w
+       =(u\cdot\nabla\chi)\theta+\nu[\Lambda^\beta,\chi]\theta=:H.
+\]
+Here $U\cdot\nabla w=\divg(Uw)-w\divg U$ and
+$\divg U=\nabla\eta\cdot u$ is $C^\rho$. The forcing $H$ is
+bounded in $C^\rho$.
+For the near scalar, integrate the product of
+$\chi(x)-\chi(x+z)$ with $\theta(x+z)$ in the commutator.
+The first factor is $O(\min(1,|z|))$ in $C^\rho$, integrable
+against the singular kernel since $\beta<1$. The exterior
+contribution uses only separated derivatives.
+
+Write $\rho=m+\delta$ with $m$ a nonnegative integer and
+$0<\delta<1$. For $h$ any derivative of order $m$ of $w$ the
+equation has the same drift, with forcing bounded in $C^\delta$.
+For $m\ge1$ this follows by the product rule, since all additional
+terms have at most $m$ derivatives on each factor.
+Let $P_j$ be a smooth real annular projection to frequencies of
+size $2^j$, $j\ge1$, with kernel $K_j$. The commutator
+$[U\cdot\nabla,P_j]h$ equals
+\begin{align*}
+ &\int\nabla K_j(x-y)\cdot(U(x)-U(y))(h(y)-h(x))\dd y\\
+ &\qquad +\int K_j(x-y)\divg U(y)(h(y)-h(x))\dd y .
+\end{align*}
+This follows by integration by parts, subtracting a constant
+from $h$. Thus with $\omega=\min(1,\rho)$ the commutator is
+bounded by $C(2^{(1-\omega-\delta)j}+2^{-\delta j})$.
+The projected forcing is $O(2^{-\delta j})$.
+
+Set $h_j=P_j h$ and $M_j=\|h_j\|_\infty$.
+At a point $x_0$ with $\epsilon h_j(x_0)=M_j$,
+$\epsilon\in\{-1,1\}$, one has
+\[
+       \epsilon\Lambda^\beta h_j(x_0)\ge c 2^{\beta j} M_j .
+\]
+Indeed take a nonnegative Schwartz probability $k$ with Fourier
+support sufficiently near zero, obtained by squaring and
+normalizing a real band-limited function.
+Then $k_j=2^{2j}k(2^j\cdot)$ satisfies $k_j*h_j=0$
+and $k_j(z)\le C2^{-j\beta}|z|^{-2-\beta}$. Integrate the
+nonnegative difference at the maximum against $k_j$.
+
+Each projected equation gives an absolutely continuous path in
+$C_0(\R^2)$, with derivative given by its right side including
+transport and diffusion. This follows directly by expressing
+the projected terms as convolutions with smooth integrable
+kernels of the bounded localized fields and fluxes. They are
+strongly measurable by separability and pointwise measurability.
+At almost every time of differentiability of both the path and
+its norm one can test at a norming point, using the spatial gradient
+zero there. At norm zero the same upper inequality holds. Thus
+\[
+ M_j'+c\nu 2^{\beta j}M_j
+     \le C(2^{(1-\omega-\delta)j}+2^{-\delta j}).
+\]
+After any fixed positive time margin this bounds $M_j$ by
+$C2^{-j(\delta+\beta+\omega-1)}$. By the dyadic characterization
+of nonintegral H\"older spaces~\cite{BCD}, or by summing the
+dyadic blocks and their derivatives below and above the inverse
+increment, this gains any positive amount strictly less than
+$\beta+\omega-1$ avoiding integer endpoints. The gain can be kept
+bounded away from zero starting with any fixed $\rho>1-\beta$.
+Iteration with nested cutoffs proves all local spatial bounds.
+
+We spell out the time conclusion. The $H^{-1}$ Lipschitz bound
+and the local spatial bounds give continuous local paths in all
+$C^m$ by compactness. For each component $R_i$ of $\RR$,
+skew-adjointness gives
+\[
+ \int \theta\,(\partial_i\psi)R_i\theta
+    =\tfrac12\langle\theta,[\partial_i\psi,R_i]\theta\rangle .
+\]
+The commutator is self-adjoint and maps $L^2$ to $H^1$ with
+norm bounded by $C\|\psi\|_{H^4}$.
+Indeed the multiplier $m_i$ satisfies
+$\langle\xi\rangle|m_i(\xi)-m_i(\eta)|\le C\langle\xi-\eta\rangle$,
+where $\langle\xi\rangle=(1+|\xi|^2)^{1/2}$. Use its derivative
+bound when $|\xi-\eta|<|\xi|/2$ and boundedness otherwise.
+The asserted estimate follows by Young's inequality since
+$\|\langle\xi\rangle^2\widehat\psi\|_1\le C\|\psi\|_{H^4}$.
+This includes the discrete zero mode. Taking differences of the
+quadratic forms in time and using the $H^{-1}$ Lipschitz bound
+therefore shows $\partial_t\theta\in C^{0,1}_t H^{-4}_x$ on the
+slab. The diffusion term has the same property directly.
+
+Separated kernels for $u,\Lambda^\beta\theta$ and their spatial
+derivatives on an interior ball are smooth $H^4$ functions of the
+integration variable, on the plane or on a period cell. Their
+pairings with the exterior scalar are consequently $C^{1,1}$ in
+time. For the localized part use the spatial bounds already proved
+and the continuity of the operators from $C^{m+2}$ to $C^m$
+on localized fields. The equation first gives continuity of
+$\partial_t\theta$ into every local $C^m$, hence local Lipschitz
+continuity of $\theta$ in those spaces. The same equation then
+gives local Lipschitz continuity of $\partial_t\theta$ and finally,
+by differentiating once, of $\partial_t^2\theta$. Each step may
+use a smaller interior ball. The converse follows from bounded
+spatial first derivatives on compact sets.
+\end{proof}
+
+This proof gives the classical regularity needed here. It makes
+no assertion of unrestricted time differentiability in a region
+where the exterior solution may be singular.

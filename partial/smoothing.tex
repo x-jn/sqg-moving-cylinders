@@ -1,0 +1,180 @@
+% Copyright (c) 2026 Jianuo Xu. CC BY 4.0.
+\section{Oscillation at small rescaled diffusivity}\label{sec:smoothing}
+
+Only the local scalar pair energy will have to be small. We use
+scalar information outside the ball through a growth bound, which
+can exceed the order of the diffusion. We retain a second exponent
+$b$ for the counting argument. Put
+\[
+  2-2\beta\le b\le\beta<1,\quad
+  p_0=\frac4{2-b},\quad \kappa=\frac{2-b}{\beta},\quad
+  D_b(f;B)=
+      \iint_{B\times B}\frac{|f(y)-f(z)|^2}{|y-z|^{2+b}}\dd y\dd z .
+\]
+We use $\phi$ from Section~\ref{sec:chart}. On $-1<s<1$ consider
+fields with $\int\phi f=\int\phi v=0$ and $v=\RR f$ modulo constants.
+Suppose
+\begin{equation}\label{eq:normal}
+ \partial_s f+\lambda \divg(vf)+\eps\Lambda^\beta f=B(s),
+ \quad B(s)=\int\phi\{\lambda\divg(vf)+\eps\Lambda^\beta f\},
+ \quad 0<\lambda,\eps\le1 .
+\end{equation}
+These are rescalings and translations of solutions in
+Definition~\ref{def:suitable}. In particular the power inequalities
+hold with right side $F'_p(f)B(s)$. We assume a finite global bound
+on each such scalar $f$, with no uniformity required in that bound.
+
+\begin{lem}\label{lem:osc}
+Fix $0<\eta<1$, $C_0<\infty$ and $h>0$.
+There is $\delta>0$, independent of $\lambda,\eps$ and the period,
+such that
+\begin{align}
+ |f(s,y)|&\le C_0(1+|y|)^\eta,\label{eq:envelope}\\
+ \int_{-1}^1D_b(f(s);B_{16})\dd s
+                   &\le\delta\,\eps^\kappa \label{eq:smallpair}
+\end{align}
+imply $|f|\le h$ almost everywhere on $(-1/2,1/2)\times B_2$.
+\end{lem}
+
+\begin{proof}
+All constants in this proof may depend on the fixed parameters and
+on $\phi$. Take $0<\delta\le1$. Write $d=\eps^{1/\beta}$, $L=1/d$
+and $w(s,z)=f(s,dz)$, $V(s,z)=v(s,dz)$.
+Spatial norms in $z$ are unnormalized. Sobolev--Poincar\'e gives
+\begin{equation}\label{eq:mixed}
+ \|w\|_{L^2_sL^{p_0}(B_{16L})}\le C\sqrt\delta,\qquad
+ \|w\|_{L^\infty((-1,1)\times B_{16L})}\le C .
+\end{equation}
+Indeed, apply the inequality of order $b/2$ on $B_{16}$ and replace
+the mean by the $\phi$-average using H\"older's inequality. The factor
+$d^{-2/p_0}$ cancels $\eps^{\kappa/2}$. A tilde over a spatial field
+means evaluation at $y=dz$.
+
+\smallskip\noindent
+\emph{An entropy inequality on the full plane.}
+For a fixed smooth cutoff $0\le\psi\le1$ supported in $B_{10}$ put
+$g=\widetilde\psi w$. Multiplication by $\psi^p$ gives, for $p\ge2$,
+\begin{equation}\label{eq:globalentropy}
+ \partial_s F_p(g)+\lambda L\divg(V F_p(g))
+       +F'_p(g)\Lambda^\beta g\le F'_p(g)\widetilde G,
+\end{equation}
+where the source, evaluated before dilation, is
+\[
+ G=\mathbf1_{\supp\psi}
+ \left(\lambda f v\cdot\nabla\psi+\psi B+
+                   \eps[\Lambda^\beta,\psi]f\right).
+\]
+Here $F_p(z)=|z|^p$ and $\psi F'_p(\psi f)=\psi^p F'_p(f)$.
+The equation can be tested on the lift before dilation.
+For nonintegral powers take cutoffs flat at their zero set or
+approximate $\psi^p$ in $C^1$. The commutator is absolutely convergent
+near the diagonal since $\beta<1$.
+In the commutator and the last term defining $B$, split $f$ with
+a cutoff equal to one on $B_{12}$ and supported in $B_{14}$.
+The local contribution is bounded by $C\eps$, using
+$\Lambda^\beta\phi$ to estimate the average. In the exterior the
+two kernels combine to give, up to a constant factor,
+\[
+ \eps\psi(y)\int\phi(x)
+  (|y-y'|^{-2-\beta}-|x-y'|^{-2-\beta})\dd x .
+\]
+This is bounded by $C\eps |y'|^{-3-\beta}$. In particular
+\begin{equation}\label{eq:source}
+ |G|\le C\mathbf1_{\supp\psi}
+       \left(|vf|+\int_{B_1}|vf|\dd x+\eps\right)
+\end{equation}
+by \eqref{eq:envelope}. Separate estimates of the two exterior
+integrals would require more decay when $\eta\ge\beta$.
+
+For $-1<s_0<t<1$ at Lebesgue points, integration of
+\eqref{eq:globalentropy} gives
+\begin{equation}\label{eq:energyg}
+ \|g(t)\|_p^p+c\int_{s_0}^t
+  [|g|^{p/2}]_{\dot H^{\beta/2}(\R^2)}^2\dd s
+ \le\|g(s_0)\|_p^p+
+     p\int_{s_0}^t\int |g|^{p-1}|\widetilde G|\dd z\dd s .
+\end{equation}
+Indeed $g$ has compact support, so the transport integrates to zero.
+The uniform coercivity follows from Cauchy--Schwarz on the segment
+between two values, with factor $4(p-1)/p\ge2$ for the difference
+of the powers $|g|^{p/2}$. The local entropy uses the symmetrized
+pairing of Section~\ref{sec:entropy}. All quantities here are finite
+at fixed scale. A nonnegative time cutoff introduces its derivative
+against $\int|g|^p$.
+
+\smallskip\noindent
+\emph{Initial power.}
+In $B_{10L}$ the velocity is
+\[
+ V=\RR(\mathbf1_{B_{14L}}w)+V_{\rm out},\qquad
+ \|V_{\rm out}\|_{L^\infty((-1,1)\times B_{10L})}\le C .
+\]
+The first transform is the full-plane operator. For the remainder
+use the difference of far kernels, the growth bound with $\eta<1$
+and the average of the near transform at scale $L$. The last average
+is bounded by the $L^2$ estimate and $|w|\le C$ on $B_{14L}$.
+Consequently
+\[
+ \|Vw\|_{L^2_s L^{p_0}(B_{10L})}\le C\sqrt\delta .
+\]
+For the near transform use its $L^{p_0}$ estimate and put the
+remaining factor in $L^\infty$. For the far part use \eqref{eq:mixed}.
+A spatial average at radius $L$, extended by a constant over $B_{10L}$,
+has $L^{p_0}$ norm bounded by a fixed multiple of the original norm.
+Thus \eqref{eq:source} gives
+\[
+ \|\widetilde G\|_{L^2_s L^{p_0}}\le
+ C(\sqrt\delta+\eps L^{2/p_0})\le C .
+\]
+The last bound holds even when $\kappa=2$. Choose $\psi=1$ on $B_8$,
+supported in $B_{10}$, and $s_0\in(-1,-7/8)$ with
+$\|g(s_0)\|_{p_0}\le C\sqrt\delta$. By \eqref{eq:energyg} the
+essential supremum $A$ of $\|g\|_{p_0}$ on $(s_0,1)$ satisfies
+$A^{p_0}\le C+C A^{p_0-1}$. This proves
+\begin{equation}\label{eq:initialpower}
+  \|w\|_{L^\infty((-7/8,1);L^{p_0}(B_{8L}))}\le C .
+\end{equation}
+
+\smallskip\noindent
+\emph{Iteration with a second cutoff.}
+Now take $\psi=1$ on $B_2$ with support in $B_4$ and redefine
+$g,G$ accordingly. Fix $P>\max(p_0,1+2/\beta)$.
+Repeat the splitting of $V$ with the near ball $B_{8L}$.
+By \eqref{eq:initialpower} and the uniform bound for $w$,
+$\|w\|_{L^\infty_sL^P(B_{8L})}\le C_P$ for $s>-7/8$.
+Thus \eqref{eq:source} gives
+\begin{equation}\label{eq:finalsource}
+ \|\widetilde G\|_{L^P((-7/8,1)\times\R^2)}\le C_P,\qquad
+ \|g\|_{L^P((-7/8,1)\times\R^2)}\le C_P\delta^{1/P}.
+\end{equation}
+For the second estimate use $|g|^{P-p_0}\le C_P$,
+\eqref{eq:initialpower} for $p_0-2$ powers of the spatial norm and
+\eqref{eq:mixed} for the other two.
+
+Let $\chi=1+\beta/2$, $P'=P/(P-1)$, $p_j=P(\chi/P')^j$ for
+$j\ge0$, $a_j=1/2+2^{-j-2}$ and $Q_j=(-a_j,1)\times\R^2$.
+Sobolev's inequality gives for each $p\ge2$ and each time interval $I$
+\[
+ \int_I\int |g|^{p\chi}
+ \le C\left(\esssup_{s\in I}\int |g|^p\right)^{\beta/2}
+             \int_I[|g|^{p/2}]_{\dot H^{\beta/2}(\R^2)}^2\dd s .
+\]
+For $j=0$ apply \eqref{eq:energyg} at $p=P$ using a cutoff rising
+between $-7/8$ and $-a_0$. By \eqref{eq:finalsource} the supremum
+and energy tend to zero with $\delta$, hence so does
+$\|g\|_{L^{P\chi}(Q_0)}$.
+For $j\ge0$ set
+$Y_j=\max(\|g\|_{L^P(Q_j)},\|g\|_{L^{p_j\chi}(Q_j)})$.
+For $j\ge1$ use a time cutoff with derivative at most $C2^j$
+and set $p=p_j$. The two exponents $p$ and $(p-1)P'$ belong to
+$[P,p_{j-1}\chi]$. Interpolation on $Q_{j-1}$, H\"older's inequality
+against $\widetilde G$ and the last Sobolev estimate now give
+\[
+ Y_j\le (C_P 2^j p_j)^{1/p_j}
+          \max(Y_{j-1},Y_{j-1}^{1-1/p_j}).
+\]
+The product of the prefactors is finite and
+$\prod_{j\ge1}(1-1/p_j)>0$. Iteration bounds all $Y_j$ by
+$C_P Y_0^{\prod_{j\ge1}(1-1/p_j)}$ when $Y_0\le1$. Taking the
+limit and undoing the dilation proves the lemma.
+\end{proof}

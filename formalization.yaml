@@ -1,0 +1,95 @@
+version: "v0.4"
+project:
+  name: Moving cylinders and partial regularity for supercritical dissipative SQG
+  description: >-
+    For bounded suitable lifts of supercritical dissipative SQG with
+    2/3 ≤ β < 1, the singular set has zero (5−3β)-dimensional Hausdorff
+    measure and local upper box dimension at most 5−3β. Almost every
+    time slice has locally vanishing upper (4−3β)-dimensional content.
+    The proof gives a logarithmic covering estimate and bounds for
+    exceptional times.
+  authors: ["Jianuo Xu"]
+  responsible_maintainers: ["Jianuo Xu"]
+  license: CC-BY-4.0
+sources:
+  - title: Moving cylinders and partial regularity for supercritical dissipative SQG
+    authors: ["Jianuo Xu"]
+    type: original-proof
+    id: https://hexagonmath.org/2612.08305
+    relationship: other
+    location: "Theorems 1.1 and 10.1, with the precise scope specified in THEOREMS.md"
+    license: CC-BY-4.0
+    note: >-
+      The paper and proof were developed together. The formal statements
+      use the real-space suitable lift of Section 10.
+classification:
+  arxiv: [math.AP]
+  msc2020: ["35Q35", "35B65", "35R11", "76D03"]
+status:
+  scope: >-
+    Four theorems on suitable lifts covering the dimension bounds, the
+    positive viscosity normalization, covering counts and exceptional times.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: PartialSQG.moving_cylinders
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: PartialSQG.dissipative_sqg
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: PartialSQG.covering_count
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: PartialSQG.exceptional_times
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex and parallel agents developed the arguments and Lean sources,
+        searched the literature, wrote the paper and ran local tests with
+        Lean, Lake, Mathlib and Comparator.
+      prompting_notes: >-
+        The author set the mathematical problem, suggested possible approaches,
+        required a formal verification independent of informal assumptions and
+        selected this contribution for separate publication.
+  notes: >-
+    The mathematical exposition and the formalization are primarily
+    AI-generated. AI assistance included critical review and revisions.
+fidelity:
+  divergences: >-
+    The Lean theorems start from the suitable lift in Section 10.
+    The analytic applications and additional estimates outside these
+    statements are listed in THEOREMS.md. The proof uses quantitative
+    estimates in place of compactness in the improvement step.
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex agents"]
+  notes: >-
+    Agents checked the statements against the paper, the local proof
+    dependencies and the compilation results. No independent human proof
+    verification is claimed.
+alignment:
+  namespace: PartialSQG
+  statements: "See THEOREMS.md for all four declarations."
+acknowledgements: >-
+  Lean and Mathlib provide the formal foundations. The introduction and
+  references of the manuscript describe the earlier partial regularity
+  results and the methods on which the argument builds.

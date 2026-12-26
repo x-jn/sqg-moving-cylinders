@@ -1,0 +1,245 @@
+% Copyright (c) 2026 Jianuo Xu. CC BY 4.0.
+\section{Solutions and localized entropies}\label{sec:entropy}
+
+Set $\xx=\R^2$ or $\xx=\T^2=(\R/2\pi\Z)^2$, with ordinary
+Lebesgue measure per cell in the latter case. We use angular
+frequencies and $\Lambda^s$ with symbol $|\xi|^s$, and take the
+zero mode of $\RR=J\nabla\Lambda^{-1}$ to be zero.
+For $h,k\in H^{\beta/2}$ the pairing is
+\begin{equation}\label{eq:bilinear}
+ \langle\Lambda^\beta h,k\rangle=
+ \frac{c_\beta}{2}\int_\xx\int_{\R^2}
+ \frac{(h(x+z)-h(x))(k(x+z)-k(x))}{|z|^{2+\beta}}\dd z\dd x,
+\end{equation}
+where $c_\beta^{-1}=\int_{\R^2}(1-\cos z_1)|z|^{-2-\beta}\dd z$.
+This follows by Plancherel and rotation and dilation in the
+$z$ integral. For a compact plane test of a periodic distribution,
+periodize the test to apply the identity. One can unfold the
+result since the local pairing is integrable by Cauchy--Schwarz
+and the distant kernel is integrable.
+
+\begin{defn}\label{def:suitable}
+A bounded suitable solution on an open interval $I$ is a real
+distributional solution of \eqref{eq:sqg} with, on each compact
+subinterval,
+\begin{equation}\label{eq:class}
+ \theta\in L^\infty_{t,x}\cap L^\infty_t L^2_x\cap
+                              L^2_t H^{\beta/2}_x ,
+\end{equation}
+such that for every constant $m\in\R$ and $p\ge2$, with
+$F_p(z)=|z|^p$,
+\begin{equation}\label{eq:entropy}
+ \partial_t F_p(\theta-m)+\divg(uF_p(\theta-m))
+      +\nu F'_p(\theta-m)\Lambda^\beta\theta\le0 .
+\end{equation}
+The final term against a nonnegative smooth compactly supported
+test $\psi$ uses the integral in time of \eqref{eq:bilinear} with
+$k=\psi F'_p(\theta-m)$. This is well defined since $F'_p$ is
+Lipschitz on bounded sets. We call a point regular if in some
+open neighborhood the scalar admits a representative locally
+uniformly $C^\gamma$ in space for some $\gamma>1-\beta$,
+$\gamma<1$. Write $\Sigma$ for the complement of the regular set.
+\end{defn}
+
+The equation and \eqref{eq:class} give a locally Lipschitz path
+into $H^{-1}$, since $u\theta$ is bounded in $L^2_x$ uniformly
+on each slab. The uniform $L^2$ bound gives a weakly continuous
+$L^2$ representative by density. The scalar bound persists at
+each time by lower semicontinuity, giving weak continuity into
+every local finite $L^p$, $1<p<\infty$. All conclusions below
+use this representative. Section~\ref{sec:regular} identifies
+the regular set with local classical regularity.
+
+\subsection{Relation to the extension inequality}
+Let $U$ denote the weighted harmonic extension of $\theta$,
+$w(y)=y^{1-\beta}$, $\Delta_w=w^{-1}\divg(w\nabla)$ in the
+extended space, and let $c$ be the extension constant for which
+$-cw\partial_y U\to\Lambda^\beta\theta$ at the boundary
+\cite{CS,CH2}. For a smooth compactly supported extension test
+$\Phi$ with $\partial_y\Phi=0$ at $y=0$, set $\psi=\Phi|_{y=0}$,
+$V=U-m$. The following identity is integrated over time as well
+as the indicated spaces,
+\begin{align}
+ \int\langle\Lambda^\beta\theta,\psi F'_p(\theta-m)\rangle\dd t
+  &=
+ \frac{4(p-1)}p c\iiint w\Phi\,|\nabla |V|^{p/2}|^2
+        -c\iiint w |V|^p\Delta_w\Phi .\label{eq:extension}
+\end{align}
+Indeed the boundary pairing equals
+$c\iiint w\nabla U\cdot\nabla(\Phi F'_p(V))$. The chain rule
+and integration by parts give \eqref{eq:extension}, since the
+weighted normal derivative of the test vanishes at zero.
+To justify the identity, mollify the scalar in space. The
+extensions converge strongly in the weighted gradient norm by
+the extension energy identity and in weighted $L^2$ on finite
+height strips by contraction of the Poisson averages. They are
+uniformly bounded. Almost everywhere convergence on a subsequence
+and continuity of $F_p''$ give strong convergence of the
+localized tests in the weighted energy space and hence of their
+traces in $L^2_t H^{\beta/2}_x$. For $p=2$ use the Sobolev chain
+rule for the absolute value.
+
+Taking a test flat in $y$ near zero with prescribed boundary
+value shows that \cite[Definition 3.5, (24)]{CH2} implies
+\eqref{eq:entropy} under \eqref{eq:class}. One takes the terminal
+time after the temporal support. Conversely, integrating up to
+Lebesgue times by smooth approximation recovers the local extension
+inequality from \eqref{eq:entropy} for such solutions. A positive
+divisor in the affine change of scalar simply scales the inequality
+by a constant. In this comparison $\nu=1$.
+
+\subsection{Moving references}
+For a smooth scalar $m=m(t,x)$ the left side of
+\eqref{eq:entropy} acquires the additional term
+\begin{equation}\label{eq:shift}
+           F'_p(\theta-m)(\partial_t m+u\cdot\nabla m).
+\end{equation}
+To prove this, test the constant-$b$ inequalities against
+$\psi(t,x)\rho_\epsilon(b-m(t,x))$ and integrate in $b$,
+where $\rho_\epsilon$ is a nonnegative smooth approximate identity.
+Integrate the derivatives of $\rho_\epsilon$ by parts in $b$.
+The paired tests converge in $L^2_t H^{\beta/2}_x$ by dominated
+convergence of the squared difference quotients. Indeed on the
+support the differences are bounded by a fixed multiple of the
+differences of $\theta$, $m$ and the cutoff.
+This argument also allows the sum of a smooth local reference
+and a Lipschitz function of time by time mollification, with
+uniform derivative bound and almost everywhere convergence of
+derivatives. Translating tests by a Lipschitz path, justified by
+the same approximation, subtracts its velocity from the drift.
+The diffusion pairing is unchanged by translation.
+
+\subsection{Existence in the stated class}
+The class contains global weak continuations. We give details
+for both domains, including the compactness at spatial infinity.
+
+\begin{prop}\label{prop:exist}
+For $0<\beta<1$, $\nu>0$, and each real $L^2$ initial datum on
+$\xx$, there exists a bounded suitable solution on $(0,\infty)$
+with this strong $L^2$ initial trace. It satisfies
+\begin{equation}\label{eq:energy}
+ \frac12\|\theta(t)\|_2^2+
+       \nu\int_s^t\|\Lambda^{\beta/2}\theta\|_2^2\dd\tau
+          \le\frac12\|\theta(s)\|_2^2
+\end{equation}
+for $s=0$ and almost every $s>0$, and every $t\ge s$.
+It coincides with a classical solution from the same datum as
+long as the latter has bounded Sobolev norms of every order on
+compact time intervals starting at zero.
+\end{prop}
+
+\begin{proof}
+Approximate the initial datum in $L^2$ by smooth data in all
+Sobolev spaces. Replace the advecting velocity only by
+$u_\epsilon=\phi_\epsilon*\RR\theta_\epsilon$, using a smooth
+even probability kernel of width $\epsilon$. For each fixed
+$\epsilon$ this gives global smooth solutions. Here are details.
+For a given smooth divergence-free drift with bounded spatial
+derivatives, project the scalar equation and datum onto frequencies
+$|\xi|\le N$. This gives a bounded linear evolution on the projected
+$L^2$ space. The orthogonal projection commutes with derivatives.
+Testing up through order $m$ gives $L^2$ contraction and the
+$H^m$ estimate by Gronwall with coefficient
+$C_m\|u_\epsilon\|_{W^{m,\infty}}$.
+Time derivatives are bounded in $H^{m-1}$ for $m\ge1$. Local
+compactness, weak lower semicontinuity and testing against
+projected smooth functions give the linear solution as $N\to\infty$.
+Uniqueness follows by the $L^2$ estimate. Iterate these linear
+equations starting with the smooth datum as a constant path and
+using the preceding iterate in the drift. Every drift derivative
+is bounded by a constant depending on its order and $\epsilon$
+times the initial $L^2$ bound. Thus on finite intervals each
+Sobolev norm stays bounded uniformly in the iteration. For
+successive differences the $L^2$ norm is bounded by a fixed
+multiple of the time integral of the preceding difference norm,
+using the gradient bound and the $L^2$ velocity estimate.
+Factorial convergence and interpolation give the asserted
+solution, with equality in \eqref{eq:energy}.
+
+For $p\ge2$, Cauchy--Schwarz on each segment in
+\eqref{eq:bilinear} gives
+\[
+ \frac{\dd}{\dd t}\|\theta_\epsilon\|_p^p+
+    \frac{4\nu(p-1)}p
+       \|\Lambda^{\beta/2}|\theta_\epsilon|^{p/2}\|_2^2\le0 .
+\]
+The integrations on the plane follow by exhaustion since the
+smoothed velocity is bounded. By fractional Sobolev and monotonicity,
+with $\chi=2/(2-\beta)$,
+\[
+ (t-s)\|\theta_\epsilon(t)\|_{p\chi}^p
+     \le C_\beta(\nu^{-1}+t-s)\|\theta_\epsilon(s)\|_p^p .
+\]
+Apply this on successive intervals with endpoints $t(1-2^{-j})$
+and powers $2\chi^j$. The sum of inverse powers is $1/\beta$,
+so
+\[
+  \|\theta_\epsilon(t)\|_\infty
+    \le C_\beta(1+(\nu t)^{-1})^{1/\beta}\|\theta_\epsilon(0)\|_2 .
+\]
+
+Uniformly up to zero we have the energy bounds and a bound for
+$\partial_t\theta_\epsilon$ in $L^\infty_t H^{-4}_x$ from
+$\|u_\epsilon\theta_\epsilon\|_1\le\|\theta_\epsilon\|_2^2$.
+Thus a subsequence converges weakly in $L^2$ at every time by
+equicontinuity against a dense family, and strongly in local
+space-time $L^2$ by compactness~\cite{Simon}. Its initial trace
+is strong. More precisely
+\[
+ \lim_{\tau\downarrow0}\limsup_{\epsilon\downarrow0}\,
+   \sup_{0\le s\le\tau}\|\theta_\epsilon(s)-\theta(0)\|_2=0
+\]
+by expanding the square, using energy contraction and testing
+the time derivative against a fixed $H^4$ approximation of
+$\theta(0)$.
+
+For global compactness on the plane, let $\eta_R$ vanish on
+$B_R$ and equal one off $B_{2R}$, by dilation of a fixed smooth
+cutoff with values in $[0,1]$. The quadratic convexity inequality
+$\Lambda^\beta(\theta_\epsilon^2)\le
+2\theta_\epsilon\Lambda^\beta\theta_\epsilon$ gives, on
+$0<\tau\le t\le T$,
+\[
+ \int\eta_R\theta_\epsilon(t)^2
+ \le \int\eta_R\theta_\epsilon(\tau)^2+
+       C_{\tau,T}(R^{-1}+R^{-\beta}).
+\]
+Use $\|\nabla\eta_R\|_\infty\le C/R$,
+$\|\Lambda^\beta\eta_R\|_\infty\le C R^{-\beta}$ and the
+positive-time scalar bound in the transport term. A second cutoff
+tending to one justifies this noncompact test. Choose $\tau$ small
+first, then $R$ large. This gives tightness and hence strong
+space-time $L^2$ convergence on finite intervals and, on a further
+subsequence, strong $L^2_x$ convergence at almost every time.
+Consequently \eqref{eq:energy} follows by lower semicontinuity.
+
+The velocities converge strongly in space-time $L^2$, giving
+the weak equation. For any convex $G\in C^2(\R)$ and nonnegative
+compact test $\psi$ in positive time the diffusion pairing at a
+fixed time, with scalar $h$, is
+\begin{align*}
+ \langle\Lambda^\beta h,\psi G'(h)\rangle
+ &=\int_\xx G(h)\Lambda^\beta\psi\\
+ &\quad+c_\beta\int_\xx\int_{\R^2}\psi(x)
+   \frac{G(h(x+z))-G(h(x))-G'(h(x))(h(x+z)-h(x))}
+        {|z|^{2+\beta}}\dd z\dd x .
+\end{align*}
+Delete a neighborhood of the diagonal and then use the quadratic
+remainder bound and \eqref{eq:bilinear} to see this identity.
+The second term passes to a lower bound by Fatou, the first
+converges by dominated convergence on the time support since
+$\Lambda^\beta\psi$ is integrable. The other terms pass by
+the scalar bound and strong local convergence. Thus the limit
+satisfies \eqref{eq:entropy}, in fact for every such convex $G$.
+
+Finally, test the weak equation against a smooth comparison
+solution $\Theta$, by approximation with compact tests.
+Combining with \eqref{eq:energy} and the smooth energy equality
+gives for $w=\theta-\Theta$
+\[
+ \tfrac12\|w(t)\|_2^2+\nu\int_0^t\|\Lambda^{\beta/2}w\|_2^2
+    \le-\int_0^t\int_\xx w\,\RR w\cdot\nabla\Theta .
+\]
+The transport pairing is integrable up to zero using the bounded
+gradient and both $L^2$ bounds. Gronwall gives coincidence.
+\end{proof}
